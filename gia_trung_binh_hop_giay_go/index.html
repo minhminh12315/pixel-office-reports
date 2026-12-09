@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Thị Trường Đa Sàn — giá trung bình &quot;hộp giấy gỗ&quot;</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, sans-serif; background:#020617; color:#e2e8f0; line-height:1.5; }
+    .wrap { max-width:1320px; margin:0 auto; padding:20px; }
+    .hero { background:linear-gradient(135deg,#0f172a,#1e293b); border:1px solid #334155; border-radius:14px; padding:18px 22px; margin-bottom:14px; }
+    .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:600; background:rgba(56,189,248,.15); color:#38bdf8; border:1px solid rgba(56,189,248,.4); }
+    .hero h1 { margin:6px 0 8px; font-size:22px; color:#f8fafc; }
+    .hero-narrative { margin:0; font-size:13.5px; color:#cbd5e1; }
+    .tabs-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; position:sticky; top:0; z-index:10; background:rgba(2,6,23,.92); backdrop-filter:blur(6px); padding:8px 0; }
+    .tab-btn { padding:8px 14px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#94a3b8; font-weight:600; font-size:13px; cursor:pointer; transition:all .15s; }
+    .tab-btn:hover { color:#f8fafc; border-color:#475569; }
+    .tab-btn.active { background:#1e293b; color:#38bdf8; border-color:#38bdf8; box-shadow:0 0 0 1px rgba(56,189,248,.35); }
+    .tab-btn.log-tab.active { color:#fbbf24; border-color:#fbbf24; }
+    .sa-panel { background:#0f172a; border:1px solid #334155; border-radius:14px; padding:18px; margin-bottom:14px; }
+    .sa-sub { font-size:12px; color:#94a3b8; display:flex; align-items:center; gap:8px; }
+    .sa-title { margin:2px 0; font-size:18px; color:#f8fafc; }
+    .sa-hint { font-size:12px; color:#64748b; margin-bottom:12px; }
+    .alert-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-bottom:14px; }
+    .alert-card { padding:10px 12px; border-radius:10px; background:#020617; border:1px solid #334155; }
+    .alert-card.warn { border-color:rgba(245,158,11,.45); background:rgba(245,158,11,.06); }
+    .alert-card.ok { border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.06); }
+    .alert-card.info { border-color:rgba(56,189,248,.45); background:rgba(56,189,248,.06); }
+    .alert-title { font-size:12px; font-weight:700; color:#f8fafc; }
+    .alert-desc { font-size:11px; color:#94a3b8; margin-top:2px; }
+    .overview-split { display:grid; grid-template-columns:270px 1fr; gap:14px; }
+    @media (max-width:860px) { .overview-split { grid-template-columns:1fr; } }
+    .blue-ocean-card { background:#020617; border:1px solid rgba(245,158,11,.45); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+    .bo-caption { font-size:12.5px; font-weight:600; color:#cbd5e1; }
+    .bo-score-line { display:flex; align-items:baseline; gap:6px; }
+    .bo-num { font-size:38px; font-weight:800; line-height:1; }
+    .bo-den { font-size:15px; color:#94a3b8; font-weight:600; }
+    .bo-badge { align-self:flex-start; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; }
+    .bo-track { height:8px; background:#1e293b; border-radius:999px; overflow:hidden; margin:4px 0; }
+    .bo-fill { height:100%; border-radius:999px; }
+    .bo-note { margin:0; font-size:11.5px; color:#94a3b8; }
+    .kpi-panel { background:#020617; border:1px solid #334155; border-radius:12px; padding:14px; }
+    .kpi-panel-head { font-size:12.5px; font-weight:700; color:#cbd5e1; margin-bottom:10px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    .kpi-box { background:#0f172a; border:1px solid #1e293b; border-radius:9px; padding:10px 12px; }
+    .kpi-lbl { font-size:11px; color:#94a3b8; }
+    .kpi-val { font-size:17px; font-weight:800; margin-top:4px; color:#f8fafc; }
+    .kpi-val.blue { color:#38bdf8; } .kpi-val.purple { color:#c084fc; } .kpi-val.amber { color:#fbbf24; } .kpi-val.green { color:#4ade80; }
+    .api-dev { display:inline-block; margin-top:4px; font-size:11px; font-style:italic; color:#94a3b8; background:rgba(148,163,184,.12); border:1px dashed #475569; padding:2px 7px; border-radius:6px; }
+    .table-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+    .filter-controls { display:flex; flex-wrap:wrap; gap:8px; }
+    .ctrl-input, .ctrl-select, .ctrl-btn { background:#020617; border:1px solid #334155; color:#f8fafc; border-radius:8px; padding:6px 10px; font-size:12px; outline:none; }
+    .ctrl-btn { cursor:pointer; background:#1e293b; font-weight:600; } .ctrl-btn:hover { border-color:#38bdf8; color:#38bdf8; }
+    .tbl-wrap { max-height:420px; overflow:auto; border:1px solid #1e293b; border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #1e293b; }
+    th { background:#020617; color:#94a3b8; font-size:10.5px; text-transform:uppercase; position:sticky; top:0; }
+    a { color:#38bdf8; text-decoration:none; } a:hover { text-decoration:underline; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:14px; }
+    .bin-row { display:grid; grid-template-columns:190px 1fr 110px; align-items:center; gap:10px; padding:7px 8px; border-radius:8px; margin-bottom:6px; background:#020617; border:1px solid #1e293b; }
+    .bin-row.sweet { border-color:rgba(16,185,129,.6); background:rgba(16,185,129,.08); }
+    .sweet-tag { font-size:9.5px; background:#10b981; color:#020617; font-weight:700; padding:1px 5px; border-radius:4px; margin-left:4px; }
+    .bin-lbl { font-size:11.5px; font-weight:600; }
+    .bin-line { display:flex; align-items:center; gap:6px; margin:2px 0; }
+    .mini-tag { width:78px; font-size:10px; color:#94a3b8; }
+    .mini-track { flex:1; height:6px; background:#1e293b; border-radius:999px; overflow:hidden; }
+    .mini-fill { height:100%; border-radius:999px; }
+    .mini-fill.blue { background:#38bdf8; } .mini-fill.green { background:#10b981; }
+    .bin-val { text-align:right; font-size:11.5px; font-weight:700; color:#e2e8f0; }
+    .dist-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+    .dist-card { background:#020617; border:1px solid #1e293b; border-radius:10px; padding:10px 12px; }
+    .dist-top { display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:6px; gap:8px; }
+    .dist-val { font-weight:800; color:#38bdf8; }
+    .dist-sub { font-size:10.5px; color:#64748b; margin-top:5px; }
+    .caps-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:8px; }
+    .cap-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:8px; background:#020617; border:1px solid #1e293b; font-size:12px; }
+    .ai-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
+    .ai-sec { background:#020617; border:1px solid #1e293b; border-radius:10px; padding:12px; }
+    .ai-sec h4 { margin:0 0 6px; font-size:13px; color:#38bdf8; } .ai-sec p { margin:0; font-size:12.5px; color:#cbd5e1; }
+    .mode-badge { font-size:10px; font-family:monospace; padding:2px 6px; border-radius:4px; font-weight:700; }
+    .mode-badge.live { background:rgba(34,197,94,.2); color:#4ade80; border:1px solid rgba(34,197,94,.5); }
+    .mode-badge.sandbox { background:rgba(245,158,11,.2); color:#fbbf24; border:1px solid rgba(245,158,11,.5); }
+    .mode-badge.partial { background:rgba(56,189,248,.2); color:#38bdf8; border:1px solid rgba(56,189,248,.5); }
+    .plat-pill { font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; }
+    .plat-pill.shopee { background:rgba(249,115,22,.18); color:#fb923c; }
+    .plat-pill.lazada { background:rgba(59,130,246,.18); color:#60a5fa; }
+    .plat-pill.tiktok_shop { background:rgba(236,72,153,.18); color:#f472b6; }
+    .mall-pill { font-size:9.5px; background:#ef4444; color:#fff; padding:1px 4px; border-radius:3px; margin-left:4px; font-weight:700; }
+    .share-pill { padding:2px 7px; border-radius:999px; background:#1e293b; color:#38bdf8; font-weight:700; font-size:11px; }
+    .sub-card { background:#020617; border:1px solid #334155; border-radius:12px; padding:14px; overflow-x:auto; }
+    .sub-card-head { font-size:14px; font-weight:700; color:#f8fafc; margin-bottom:10px; }
+    .log-card { background:#020617; border:1px solid #334155; border-radius:12px; padding:14px; margin-top:14px; }
+    .log-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid #1e293b; margin-bottom:10px; }
+    .log-idx { display:inline-block; background:#1e293b; color:#38bdf8; font-family:monospace; font-size:11px; padding:2px 7px; border-radius:6px; margin-right:6px; }
+    .mono-pill { font-family:monospace; font-size:11px; padding:2px 7px; border-radius:4px; background:#0f172a; border:1px solid #334155; color:#cbd5e1; }
+    .log-3col { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px; }
+    .log-box { background:#0f172a; border:1px solid #1e293b; border-radius:9px; padding:10px; display:flex; flex-direction:column; min-width:0; }
+    .log-box-title { font-size:11.5px; font-weight:700; color:#cbd5e1; margin-bottom:6px; }
+    .code-pre { margin:0; font-family:monospace; font-size:11px; color:#93c5fd; background:#020617; padding:8px; border-radius:6px; max-height:240px; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+    .proc-list { margin:0; padding-left:16px; font-size:12px; color:#cbd5e1; } .proc-list li { margin-bottom:5px; }
+  </style>
+</head>
+<body>
+<section style="margin:16px auto;max-width:1100px;padding:16px 18px;border:1px solid #38bdf8;border-radius:12px;background:#0f172a;color:#e2e8f0;font-family:system-ui"><h2 style="margin:0 0 8px;font-size:18px">Xếp hạng sản phẩm phù hợp</h2><p style="margin:0;line-height:1.55;font-size:14px">1. Khoảng đo: câu hỏi đã là một tên sản phẩm, đo trực tiếp.<br>
+2. Tên hàng đem đi đo:<br>
+- giá trung bình &quot;hộp giấy gỗ&quot;: Câu hỏi đã là một tên sản phẩm, đo trực tiếp trên 3 sàn.<br>
+3. Phiếu đo:<br>
+- giá trung bình &quot;hộp giấy gỗ&quot;: đại dương xanh 91/100 (Đại dương xanh), 70 SP, 64 shop, giá TB 2.446.060 đ (12.000 đ – 99.999.999 đ).<br>
+4. Xếp hạng theo số đo:<br>
+Phù hợp nhất: giá trung bình &quot;hộp giấy gỗ&quot;.<br>
+Không tách thêm tên khác vì câu hỏi đã chỉ một sản phẩm.<br>
+Link phía dưới là báo cáo đầy đủ của tên này.</p></section>
+  <div class="wrap">
+    <div class="hero">
+      <span class="pill">🎯 PRODUCT HUNTER · BÁO CÁO PHÂN TÍCH THỊ TRƯỜNG ĐA SÀN &bull; gpt-6-luna (codex-cli)</span>
+      <h1>Từ khóa: "giá trung bình &quot;hộp giấy gỗ&quot;"</h1>
+      <p class="hero-narrative">Với từ khóa “giá trung bình hộp giấy gỗ”, dữ liệu 70 sản phẩm tại 64 shop ghi nhận 462.780 lượt bán, GMV 169,02 tỷ đồng và giá trung bình 2,45 triệu đồng; điểm đề xuất chung đạt 91/100. Shopee chiếm gần như toàn bộ GMV, ở mức 167,98 tỷ đồng, với HHI 0,0459 và điểm đề xuất 93/100. TikTok Shop đạt 861,86 triệu đồng, HHI 0,3907, điểm 84; Lazada đạt 181,71 triệu đồng, HHI 0,1767, điểm 79. Phản hồi khách hàng tập trung vào giấy mỏng, dễ rách hoặc đứt, số tờ thực nhận thấp hơn mô tả, bụi giấy và mùi hương liệu nồng gây kích ứng.</p>
+    </div>
+
+    <div class="keyword-block" id="kwblock_0"><div class="tabs-bar"><button type="button" class="tab-btn active" data-tab="all" onclick="switchMarketTab('all', this)">🌐 Tổng Hợp 3 Sàn</button><button type="button" class="tab-btn" data-tab="shopee" onclick="switchMarketTab('shopee', this)">🟠 Sàn Cam (Shopee)</button><button type="button" class="tab-btn" data-tab="lazada" onclick="switchMarketTab('lazada', this)">🔵 Sàn Xanh (Lazada)</button><button type="button" class="tab-btn" data-tab="tiktok_shop" onclick="switchMarketTab('tiktok_shop', this)">⚫ Sàn Đen (TikTok Shop)</button><button type="button" class="tab-btn log-tab" data-tab="logs" onclick="switchMarketTab('logs', this)">🪵 Logs Request / Response (9)</button></div>
+    <section class="sa-tab-panel" id="panel_all">
+      <!-- 1. Toàn cảnh thị trường -->
+      <div class="sa-panel">
+        <div class="sa-sub">Phân tích chuẩn đa sàn: <strong>🌐 Tổng Hợp 3 Sàn</strong> <span class="mode-badge live">LIVE API</span></div>
+        <h2 class="sa-title">Toàn cảnh thị trường</h2>
+        <div class="sa-hint">Nguồn thu thập: Tổng hợp 3 Sàn (Shopee / Lazada / TikTok Shop). Các mục API chưa cung cấp được đánh dấu <code>(API đang phát triển)</code>.</div>
+
+        <div class="alert-row">
+          <div class="alert-card warn"><div class="alert-title">Độ phủ lịch sử cần lưu ý</div><div class="alert-desc">56.67% sản phẩm có đủ lịch sử cho số liệu 30 ngày.</div></div>
+          <div class="alert-card ok"><div class="alert-title">Khớp đúng cụm từ</div><div class="alert-desc">Chuẩn hóa theo từ khóa &amp; loại nhiễu giữa các sàn.</div></div>
+          <div class="alert-card info"><div class="alert-title">Phạm vi dữ liệu nguồn</div><div class="alert-desc">Đang thống kê 70 SP từ 64 shop đang bán.</div></div>
+          <div class="alert-card warn"><div class="alert-title">Quà tặng &amp; SKU giá 0-2k</div><div class="alert-desc">Phát hiện 2 SKU quà tặng; đã tách khỏi Giá trung bình.</div></div>
+        </div>
+
+        <div class="overview-split">
+          <div class="blue-ocean-card">
+            <div class="bo-caption">Điểm Đại dương xanh</div>
+            <div class="bo-score-line"><span class="bo-num" style="color:#10b981">91</span><span class="bo-den">/ 100</span></div>
+            <div class="bo-badge" style="color:#10b981;background:rgba(16,185,129,.18)">Đại dương xanh</div>
+            <div class="bo-track"><div class="bo-fill" style="width:91%;background:#10b981"></div></div>
+            <p class="bo-note">Tổng hợp từ độ phân tán HHI (0.0454), tỷ lệ có đơn (84.3%) và dư địa shop ngoài Mall (85.7%).</p>
+          </div>
+
+          <div class="kpi-panel">
+            <div class="kpi-panel-head">Chỉ số toàn cảnh</div>
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-lbl">SP khớp từ khóa</div><div class="kpi-val blue">70</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Shop đang bán</div><div class="kpi-val blue">64</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Lượt bán lũy kế</div><div class="kpi-val purple">462,780</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Doanh thu ước tính</div><div class="kpi-val slate">169.023.321.577 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Giá trung bình</div><div class="kpi-val amber">2.446.060 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Khoảng giá nguồn</div><div class="kpi-val amber" style="font-size:14px">12.000 đ – 99.999.999 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Tỷ lệ có bán</div><div class="kpi-val green">84.3%</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Sản phẩm có lượt bán</div><div class="kpi-val green">59</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">HHI (Độ tập trung)</div><div class="kpi-val slate">0,0454</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Hoa hồng trung bình</div><span class="kpi-val slate">6,6%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Danh sách sản phẩm + Bộ lọc tương tác -->
+      <div class="sa-panel">
+        <div class="table-toolbar">
+          <div>
+            <h3 style="margin:0;font-size:15px">📦 Danh sách sản phẩm (70 SKU)</h3>
+            <span class="sa-hint">Sắp xếp, lọc nhanh theo tên, loại gian hàng hoặc xuất CSV.</span>
+          </div>
+          <div class="filter-controls">
+            <input type="text" class="ctrl-input" placeholder="Tìm tên SP..." oninput="filterTabTable('all', this.value, null)" />
+            <select class="ctrl-select" onchange="filterTabTable('all', null, this.value)">
+              <option value="all">Tất cả Shop</option>
+              <option value="mall">Chỉ Mall</option>
+              <option value="nogift">Ẩn Quà tặng</option>
+            </select>
+            <button type="button" class="ctrl-btn" onclick="exportTabCsv('all')">⬇ Tải CSV</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table id="tbl_all">
+            <thead><tr><th>Sản phẩm</th><th>Sàn</th><th>Gian hàng</th><th>Giá bán</th><th>Lượt bán</th><th>Doanh thu ước tính</th><th>Hoa hồng</th><th>KOC</th><th>Sao</th></tr></thead>
+            <tbody>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[combo gia đình] - mua 2 bịch gvs posy 10 cuộn 3 lớp có lõi - không lõi mềm mịn, tiết kiệm cho gia đình" data-gmv="11070238000" data-sold="79642" data-price="139000">
+          <td><a href="https://shopee.vn/product/658242548/24058606414" target="_blank" rel="noopener">[COMBO GIA ĐÌNH] - MUA 2 BỊCH GVS POSY 10 CUỘN 3 LỚP CÓ LÕI - KHÔNG LÕI mềm mịn, tiết kiệm cho gia đình</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>POSY VIET NAM STORE</td>
+          <td>139.000 đ</td>
+          <td>79,642</td>
+          <td><strong>11.070.238.000 đ</strong></td>
+          <td>9.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="handin cáp sạc nhanh 30cm cho pin dự phòng nhỏ gọn dễ mang theo phù hợp sạc điện thoại và thiết bị di động" data-gmv="10099999899" data-sold="101" data-price="99999999">
+          <td><a href="https://shopee.vn/product/1503624621/51762600795" target="_blank" rel="noopener">Handin Cáp Sạc Nhanh 30cm Cho Pin Dự Phòng Nhỏ Gọn Dễ Mang Theo Phù Hợp Sạc Điện Thoại Và Thiết Bị Di Động</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Handin Tech VN</td>
+          <td>99.999.999 đ</td>
+          <td>101</td>
+          <td><strong>10.099.999.899 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.7★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ chính hãng ] giày adidas samba og đủ màu, giày thể thao nam nữ basic phối màu siêu đẹp. full box" data-gmv="8495750000" data-sold="9995" data-price="850000">
+          <td><a href="https://shopee.vn/product/1665456965/41928525191" target="_blank" rel="noopener">[ Chính Hãng ] Giày Adidas Samba OG Đủ Màu, Giày Thể Thao Nam Nữ Basic Phối Màu Siêu Đẹp. Full Box</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>KCV Sneaker</td>
+          <td>850.000 đ</td>
+          <td>9,995</td>
+          <td><strong>8.495.750.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng 48 hộp sữa dinh dưỡng flex giàu canxi không lactoza 180ml[ có thể nhận bao bì cũ/mới]" data-gmv="8025508512" data-sold="17493" data-price="458784">
+          <td><a href="https://shopee.vn/product/975865932/46503186909" target="_blank" rel="noopener">Thùng 48 Hộp Sữa Dinh Dưỡng Flex Giàu Canxi Không Lactoza 180ml[ Có thể nhận bao bì cũ/mới]</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>vinamilk_official <span class="mall-pill">Mall</span></td>
+          <td>458.784 đ</td>
+          <td>17,493</td>
+          <td><strong>8.025.508.512 đ</strong></td>
+          <td>5.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ chính hãng ] giày adidas samba white pink đủ size full box" data-gmv="7552650000" data-sold="7193" data-price="1050000">
+          <td><a href="https://shopee.vn/product/645076300/49218016442" target="_blank" rel="noopener">[ Chính Hãng ] Giày Adidas Samba White Pink Đủ Size Full Box</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Zo Sneaker </td>
+          <td>1.050.000 đ</td>
+          <td>7,193</td>
+          <td><strong>7.552.650.000 đ</strong></td>
+          <td>9.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="khăn giấy rút treo tường bông sen vàng 1152 tờ (tặng kèm móc treo)" data-gmv="6719997000" data-sold="52093" data-price="129000">
+          <td><a href="https://shopee.vn/product/796123153/25219635609" target="_blank" rel="noopener">Khăn Giấy Rút Treo Tường Bông Sen Vàng 1152 Tờ (Tặng kèm móc treo)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Bông Sen Vàng Official Store <span class="mall-pill">Mall</span></td>
+          <td>129.000 đ</td>
+          <td>52,093</td>
+          <td><strong>6.719.997.000 đ</strong></td>
+          <td>12.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giường vali gấp gọn spa | giường vali inox | giường chân gỗ | giường vali chân sắt | dùng trong tattoo, phun xăm thẩm mỹ" data-gmv="6513000000" data-sold="5010" data-price="1300000">
+          <td><a href="https://shopee.vn/product/1323766662/29357029703" target="_blank" rel="noopener">Giường Vali Gấp Gọn Spa | Giường Vali Inox | Giường Chân Gỗ | Giường Vali Chân Sắt | Dùng Trong Tattoo, Phun Xăm Thẩm Mỹ</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Thiết BịBeauty</td>
+          <td>1.300.000 đ</td>
+          <td>5,010</td>
+          <td><strong>6.513.000.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.8★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ giày chính hãng ] giày pewsii onitsuka tiger 66 đủ màu hot nam nữ phối đồ cực đẹp, full box." data-gmv="6004800000" data-sold="5004" data-price="1200000">
+          <td><a href="https://shopee.vn/product/1793024821/56911333596" target="_blank" rel="noopener">[ Giày Chính Hãng ] Giày Pewsii Onitsuka Tiger 66 Đủ Màu Hot Nam Nữ Phối Đồ Cực Đẹp, Full Box.</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>PEWSII SNEAKER</td>
+          <td>1.200.000 đ</td>
+          <td>5,004</td>
+          <td><strong>6.004.800.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="máy tăm nước cầm tay 4 chế độ yawashi y66 - pin 2000 mah bình nước 300ml bảo hành 2 năm" data-gmv="5991198000" data-sold="10002" data-price="599000">
+          <td><a href="https://shopee.vn/product/1691223737/56468817011" target="_blank" rel="noopener">Máy Tăm Nước cầm tay 4 chế độ YAWASHI Y66 - Pin 2000 mAh Bình nước 300ml Bảo Hành 2 Năm</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Yawashi123</td>
+          <td>599.000 đ</td>
+          <td>10,002</td>
+          <td><strong>5.991.198.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[37] máy chạy bộ fujisuma fj-66 là dòng máy chạy bộ thương gia đẳng cấp chuyên nghiệp" data-gmv="5920200000" data-sold="414" data-price="14300000">
+          <td><a href="https://shopee.vn/product/1019466693/43681850213" target="_blank" rel="noopener">[37] Máy chạy bộ Fujisuma FJ-66 là dòng máy chạy bộ thương gia đẳng cấp chuyên nghiệp</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>boannguyn186</td>
+          <td>14.300.000 đ</td>
+          <td>414</td>
+          <td><strong>5.920.200.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.4★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ chính hãng ] giày pewsii adidas samba đủ mẫu đủ size 36-44 dễ phối đồ cực hot cực đẹp full box." data-gmv="5758050000" data-sold="5007" data-price="1150000">
+          <td><a href="https://shopee.vn/product/1793024821/48962957546" target="_blank" rel="noopener">[ Chính Hãng ] Giày Pewsii Adidas Samba Đủ Mẫu Đủ Size 36-44 Dễ Phối Đồ Cực Hot Cực Đẹp Full Box.</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>PEWSII SNEAKER</td>
+          <td>1.150.000 đ</td>
+          <td>5,007</td>
+          <td><strong>5.758.050.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giày samba classic nam nữ, giày thể thao samba các màu nam nữ hàng đẹp full box bill" data-gmv="5748794000" data-sold="20981" data-price="274000">
+          <td><a href="https://shopee.vn/product/370134257/44522551792" target="_blank" rel="noopener">Giày samba classic nam nữ, Giày thể thao samba các màu nam nữ hàng đẹp Full box bill</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>No1 Sneaker</td>
+          <td>274.000 đ</td>
+          <td>20,981</td>
+          <td><strong>5.748.794.000 đ</strong></td>
+          <td>14.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giày thể thao full  trắng cổ thấp , giày sneaker full trắng nam nữ tặng full box." data-gmv="5517477000" data-sold="20979" data-price="263000">
+          <td><a href="https://shopee.vn/product/1665469197/50212737662" target="_blank" rel="noopener">Giày thể thao full  trắng cổ thấp , Giày Sneaker Full Trắng Nam nữ tặng full box.</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Peandi Store</td>
+          <td>263.000 đ</td>
+          <td>20,979</td>
+          <td><strong>5.517.477.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng 12 hộp sữa tươi vinamilk green farm cao đạm, không lactose - hộp 250ml" data-gmv="5292505008" data-sold="15624" data-price="338742">
+          <td><a href="https://shopee.vn/product/975865932/29620523788" target="_blank" rel="noopener">Thùng 12 hộp Sữa tươi Vinamilk Green Farm cao đạm, không lactose - hộp 250ml</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>vinamilk_official <span class="mall-pill">Mall</span></td>
+          <td>338.742 đ</td>
+          <td>15,624</td>
+          <td><strong>5.292.505.008 đ</strong></td>
+          <td>5.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="tế bào gốc laksmira,phục hồi hàn quốc hộp 10 lọ laksmira stem cell solution (bảo nguyên store)" data-gmv="4762065000" data-sold="8835" data-price="539000">
+          <td><a href="https://shopee.vn/product/122583961/16925516913" target="_blank" rel="noopener">Tế Bào Gốc Laksmira,Phục Hồi Hàn Quốc Hộp 10 Lọ Laksmira Stem Cell Solution (Bảo Nguyên store)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Bảo Nguyên spa equipment store</td>
+          <td>539.000 đ</td>
+          <td>8,835</td>
+          <td><strong>4.762.065.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="máy tiệt trùng uv đa năng kamidi lux 2 tích hợp lắc sữa đun nước lấy nước tự động gọn nhẹ siêu tiện lợi, bảo hành 2 năm" data-gmv="4687270000" data-sold="1015" data-price="4618000">
+          <td><a href="https://shopee.vn/product/281262248/48061370617" target="_blank" rel="noopener">Máy Tiệt Trùng UV Đa Năng Kamidi Lux 2 Tích Hợp Lắc Sữa Đun Nước Lấy Nước Tự Động Gọn Nhẹ Siêu Tiện Lợi, Bảo Hành 2 Năm</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Cừu Be Bé</td>
+          <td>4.618.000 đ</td>
+          <td>1,015</td>
+          <td><strong>4.687.270.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giá đỡ cốc xpanse / giá đỡ tai nghe" data-gmv="4596000000" data-sold="766" data-price="6000000">
+          <td><a href="https://shopee.vn/product/1291239413/40834566558" target="_blank" rel="noopener">Giá đỡ cốc xpanse / Giá đỡ tai nghe</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Xpanse store</td>
+          <td>6.000.000 đ</td>
+          <td>766</td>
+          <td><strong>4.596.000.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="(movaa 2025) bình sữa moyuum mov.aa 160ml / 250ml trơn, hoạ tiết mẫu mới nhất 2025" data-gmv="4590459000" data-sold="10001" data-price="459000">
+          <td><a href="https://shopee.vn/product/1893237280/40482784565" target="_blank" rel="noopener">(MOVAA 2025) Bình sữa Moyuum Mov.aa 160ml / 250ml trơn, hoạ tiết mẫu mới nhất 2025</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Hệ Thống Cửa Hàng Mẹ &amp; Bé.</td>
+          <td>459.000 đ</td>
+          <td>10,001</td>
+          <td><strong>4.590.459.000 đ</strong></td>
+          <td>0.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="đai quấn nóng rung kết hợp 3 chế độ massage đánh tan mỡ bụng, đai quấn giảm béo, thon gọn bụng" data-gmv="4555200000" data-sold="7008" data-price="650000">
+          <td><a href="https://shopee.vn/product/976079974/24423380217" target="_blank" rel="noopener">Đai Quấn Nóng Rung Kết Hợp 3 Chế Độ Massage Đánh Tan Mỡ Bụng, Đai Quấn Giảm Béo, Thon Gọn Bụng</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>HAN STORE SPA</td>
+          <td>650.000 đ</td>
+          <td>7,008</td>
+          <td><strong>4.555.200.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng 48 hộp sữa tươi tiệt trùng th true milk hilo vị tự nhiên 180 ml (180 ml x 48)" data-gmv="4554203379" data-sold="7557" data-price="602647">
+          <td><a href="https://shopee.vn/product/626294568/15536628136" target="_blank" rel="noopener">Thùng 48 hộp sữa tươi tiệt trùng TH true MILK HILO vị tự nhiên 180 ml (180 ml x 48)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TH true mart Official Store <span class="mall-pill">Mall</span></td>
+          <td>602.647 đ</td>
+          <td>7,557</td>
+          <td><strong>4.554.203.379 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giấy vệ sinh treo tường topgia đa sắc đa năng từ bột giấy thiên nhiên, 1280tờ/4lớp" data-gmv="4537146013" data-sold="54013" data-price="84001">
+          <td><a href="https://shopee.vn/product/1016604648/23552060269" target="_blank" rel="noopener">Giấy vệ sinh treo tường TopGia đa sắc đa năng từ bột giấy thiên nhiên, 1280tờ/4lớp</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TopGia HCM Store</td>
+          <td>84.001 đ</td>
+          <td>54,013</td>
+          <td><strong>4.537.146.013 đ</strong></td>
+          <td>17.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="tjean lò nướng hơi nước  không dầu 18l , cảm ứng màu ,lò nướng gia dụng đa chức năng(12 tháng)" data-gmv="4407240000" data-sold="760" data-price="5799000">
+          <td><a href="https://shopee.vn/product/1205969633/50552102840" target="_blank" rel="noopener">TJean Lò nướng hơi nước  không dầu 18L , cảm ứng màu ,Lò nướng gia dụng đa chức năng(12 tháng)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TJean Official Store <span class="mall-pill">Mall</span></td>
+          <td>5.799.000 đ</td>
+          <td>760</td>
+          <td><strong>4.407.240.000 đ</strong></td>
+          <td>9.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[combo gia đình] điện thoại oppo a6c 4gb/128gb - hàng mới nguyên seal" data-gmv="4305400000" data-sold="418" data-price="10300000">
+          <td><a href="https://shopee.vn/product/1718095895/54118873594" target="_blank" rel="noopener">[Combo Gia Đình] Điện thoại Oppo A6C 4GB/128GB - Hàng Mới Nguyên Seal</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Thủy Chi Mobile Store</td>
+          <td>10.300.000 đ</td>
+          <td>418</td>
+          <td><strong>4.305.400.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="khăn giấy vệ sinh treo tường tiểu hạ topgia 1000 tờ làm từ bột gỗ thiên nhiên, an toàn, 6 bịch hoặc 10 bịch" data-gmv="4297323158" data-sold="51158" data-price="84001">
+          <td><a href="https://shopee.vn/product/729014007/24491019937" target="_blank" rel="noopener">Khăn giấy vệ sinh treo tường Tiểu Hạ TopGia 1000 tờ làm từ bột gỗ thiên nhiên, an toàn, 6 bịch hoặc 10 bịch</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TopGia HCM</td>
+          <td>84.001 đ</td>
+          <td>51,158</td>
+          <td><strong>4.297.323.158 đ</strong></td>
+          <td>10.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng sữa uống dinh dưỡng dielac grow plus 110ml (sữa non) - lốc 4 hộp" data-gmv="4209912000" data-sold="8353" data-price="504000">
+          <td><a href="https://shopee.vn/product/27495839/42270076520" target="_blank" rel="noopener">Thùng Sữa uống dinh dưỡng Dielac Grow Plus 110ml (Sữa Non) - Lốc 4 hộp</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Con Cưng Official Store <span class="mall-pill">Mall</span></td>
+          <td>504.000 đ</td>
+          <td>8,353</td>
+          <td><strong>4.209.912.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="combo 2 hộp 10 mặt nạ vải tencel emmie dưỡng sáng cấp ẩm làm dịu da (phiên bản nâng cấp 25gx20 + có định hình)" data-gmv="4208729088" data-sold="8952" data-price="470144">
+          <td><a href="https://shopee.vn/product/52045633/24142123223" target="_blank" rel="noopener">COMBO 2 Hộp 10 Mặt nạ Vải Tencel Emmie Dưỡng Sáng Cấp Ẩm Làm Dịu Da (Phiên bản nâng cấp 25gx20 + Có định hình)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Emmié By Happy Skin</td>
+          <td>470.144 đ</td>
+          <td>8,952</td>
+          <td><strong>4.208.729.088 đ</strong></td>
+          <td>7.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="combo 2 thùng sữa lúa mạch nestle milo dạng hộp 12 lốc x(4x110 ml)" data-gmv="3959415000" data-sold="6255" data-price="633000">
+          <td><a href="https://shopee.vn/product/108166524/46166569796" target="_blank" rel="noopener">Combo 2 Thùng Sữa lúa mạch Nestle MILO dạng hộp 12 lốc x(4x110 ml)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Nestlé Chính hãng</td>
+          <td>633.000 đ</td>
+          <td>6,255</td>
+          <td><strong>3.959.415.000 đ</strong></td>
+          <td>5.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng sữa uống dinh dưỡng optimum gold 110ml (lốc 4 hộp) new" data-gmv="3889982976" data-sold="7939" data-price="489984">
+          <td><a href="https://shopee.vn/product/27495839/27941981440" target="_blank" rel="noopener">Thùng Sữa uống dinh dưỡng Optimum Gold 110ml (Lốc 4 hộp) new</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Con Cưng Official Store <span class="mall-pill">Mall</span></td>
+          <td>489.984 đ</td>
+          <td>7,939</td>
+          <td><strong>3.889.982.976 đ</strong></td>
+          <td>10.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="[livestream] thùng 48 hộp sữa tươi tiệt trùng th true milk hilo 180ml (48 hộp)" data-gmv="3877879358" data-sold="6113" data-price="634366">
+          <td><a href="https://shopee.vn/product/626294568/27805056693" target="_blank" rel="noopener">[LIVESTREAM] Thùng 48 hộp sữa tươi tiệt trùng TH True Milk HILO 180ml (48 hộp)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TH true mart Official Store <span class="mall-pill">Mall</span></td>
+          <td>634.366 đ</td>
+          <td>6,113</td>
+          <td><strong>3.877.879.358 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="tủ hấp khăn 1 tầng, 2 tầng towel warmer | máy hấp tiệt trùng khăn, tủ hấp đá nóng, tiệt trùng dụng cụ y tế bằng tia uv" data-gmv="3831360000" data-sold="4912" data-price="780000">
+          <td><a href="https://shopee.vn/product/976079974/24223354214" target="_blank" rel="noopener">Tủ Hấp Khăn 1 Tầng, 2 Tầng TOWEL WARMER | Máy Hấp Tiệt Trùng Khăn, Tủ Hấp Đá Nóng, Tiệt Trùng Dụng Cụ Y Tế Bằng Tia UV</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>HAN STORE SPA</td>
+          <td>780.000 đ</td>
+          <td>4,912</td>
+          <td><strong>3.831.360.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.8★</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Phân bố khoảng giá 6 dải + Top Shop CR5 -->
+      <div class="grid2">
+        <div class="sa-panel" style="margin-bottom:0">
+          <h3 style="margin:0 0 10px;font-size:15px">📊 Phân bố theo khoảng giá (6 dải · Highlight Sweet Spot)</h3>
+          
+        <div class="bin-row sweet">
+          <div class="bin-lbl">12.000 – 16.676.665 đ <span class="sweet-tag">Sweet Spot</span></div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (98.5%)</span><div class="mini-track"><div class="mini-fill blue" style="width:98.5%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (94.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:94.0%"></div></div></div>
+          </div>
+          <div class="bin-val">158.923.321.678 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">16.676.666 – 33.341.331 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">33.341.332 – 50.005.997 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">50.005.998 – 66.670.663 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">66.670.664 – 83.335.329 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">83.335.330 – 99.999.999 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (1.5%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (6.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:6.0%"></div></div></div>
+          </div>
+          <div class="bin-val">10.099.999.899 đ</div>
+        </div>
+        </div>
+        <div class="sa-panel" style="margin-bottom:0;overflow-x:auto">
+          <h3 style="margin:0 0 10px;font-size:15px">🏪 Top Shop trong mẫu (64 Shop)</h3>
+          <table>
+            <thead><tr><th>Shop</th><th>Loại</th><th>SKU</th><th>Đã bán</th><th>GMV</th><th>Thị phần</th></tr></thead>
+            <tbody><tr><td><strong>vinamilk_official</strong></td><td>🏢 Mall</td><td>2</td><td>33,117</td><td>13.318.013.520 đ</td><td><span class='share-pill'>7.9%</span></td></tr><tr><td><strong>PEWSII SNEAKER</strong></td><td>Shop Thường</td><td>2</td><td>10,011</td><td>11.762.850.000 đ</td><td><span class='share-pill'>7.0%</span></td></tr><tr><td><strong>POSY VIET NAM STORE</strong></td><td>Shop Thường</td><td>1</td><td>79,642</td><td>11.070.238.000 đ</td><td><span class='share-pill'>6.5%</span></td></tr><tr><td><strong>Handin Tech VN</strong></td><td>Shop Thường</td><td>1</td><td>101</td><td>10.099.999.899 đ</td><td><span class='share-pill'>6.0%</span></td></tr><tr><td><strong>KCV Sneaker</strong></td><td>Shop Thường</td><td>1</td><td>9,995</td><td>8.495.750.000 đ</td><td><span class='share-pill'>5.0%</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 10 Chỉ số phân bố & Cạnh tranh -->
+      <div class="sa-panel" style="margin-top:14px">
+        <h3 style="margin:0 0 12px;font-size:15px">📐 Phân bố chi tiết nguồn hàng, Shop &amp; Kênh bán</h3>
+        <div class="dist-grid">
+        <div class="dist-card">
+          <div class="dist-top"><span>Thị phần Top #1 Shop</span><span class="dist-val">7.9%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:7.9%"></div></div>
+          <div class="dist-sub">vinamilk_official</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 3 Shop (CR3)</span><span class="dist-val">21.4%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:21.4%"></div></div>
+          <div class="dist-sub">Tổng GMV 3 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 5 Shop (CR5)</span><span class="dist-val">32.4%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:32.4%"></div></div>
+          <div class="dist-sub">Tổng GMV 5 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Doanh thu Mall</span><span class="dist-val">24.2%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:24.2%"></div></div>
+          <div class="dist-sub">10/70 SKU là Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dư địa Shop Thường (Non-Mall)</span><span class="dist-val">75.8%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:75.8%"></div></div>
+          <div class="dist-sub">Thị phần thuộc shop ngoài Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dải giá ngọt (Sweet Spot GMV)</span><span class="dist-val">94.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:94.0%"></div></div>
+          <div class="dist-sub">12.000 – 16.676.665 đ</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ lệ SP đạt Rating &gt;= 4.7★</span><span class="dist-val">55.7%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:55.7%"></div></div>
+          <div class="dist-sub">Chất lượng đánh giá trung bình toàn mẫu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tín hiệu Hoa hồng Affiliate</span><span class="dist-val">6,6%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:26.4%"></div></div>
+          <div class="dist-sub">Mức hoa hồng KOC/Affiliate</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Mật độ KOC / Creator</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div></div>
+      </div>
+
+      <!-- 5. Tình trạng đáp ứng API theo sàn -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🔌 Trạng thái trường dữ liệu API cho "🌐 Tổng Hợp 3 Sàn"</h3>
+        <div class="caps-grid"><div class="cap-item"><span>Sản phẩm khớp từ khóa</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Thống kê gian hàng (Shop / Mall)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Lượt bán 30 ngày</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Doanh thu ước tính (GMV)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Giá trung bình & Khoảng giá</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Tỷ lệ có bán & HHI</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Hoa hồng Affiliate (%)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Độ phủ lịch sử giá/bán 30 ngày</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Số lượng KOC gắn giỏ hàng</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Lượng tìm kiếm từ khóa / tháng</span><span class="api-dev">(API đang phát triển)</span></div></div>
+      </div>
+
+      <!-- 6. Phân tích AI chuyên sâu -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🧠 Phân tích thị trường chuyên sâu theo cấu trúc chuẩn</h3>
+        <div class="ai-grid"><div class="ai-sec"><h4>1. Đánh giá tổng quan quy mô &amp; sức cầu</h4><p>Từ khóa &#x27;giá trung bình &quot;hộp giấy gỗ&quot;&#x27; đạt 70 SKU từ 64 shop, tổng 462,780 lượt bán tương ứng 169.023.321.577 đ. Tỷ lệ có bán đạt 84.3% (59 sản phẩm phát sinh đơn), Điểm Đại dương xanh đạt 91/100 (Đại dương xanh).</p></div><div class="ai-sec"><h4>2. Phân khúc giá &amp; Dải giá ngọt (Sweet Spot)</h4><p>Giá trung bình toàn mẫu là 2.446.060 đ (khoảng giá 12.000 đ – 99.999.999 đ, đã tách 2 mẫu quà tặng giá thấp). Dải giá tập trung doanh thu cao nhất nằm ở mức 12.000 – 16.676.665 đ.</p></div><div class="ai-sec"><h4>3. Mức độ cạnh tranh &amp; Tỷ trọng Shop Mall</h4><p>Chỉ số tập trung HHI toàn thị trường ở mức 0.0454 (Mall chiếm 24.2% doanh thu). Top 3 shop dẫn đầu giữ 21.4% GMV — Sàn dẫn đầu về GMV trong mẫu hiện tại là SHOPEE.</p></div><div class="ai-sec"><h4>4. Hoa hồng Affiliate &amp; Tín hiệu KOC</h4><p>Sàn Cam &amp; Sàn Đen hỗ trợ dữ liệu hoa hồng trung bình 6,6%; trên Sàn Xanh (Lazada) các trường Hoa hồng Affiliate &amp; KOC hiện ghi nhận trạng thái (API đang phát triển).</p></div><div class="ai-sec"><h4>5. Điểm yếu đối thủ từ phản hồi khách hàng (VOC 1★–3★)</h4><p>Giấy mỏng, dễ rách khi gặp nước hoặc kéo bị đứt lắt nhắt • Số tờ thực tế trên một gói/thùng ít hơn mô tả quảng cáo • Bị bụi giấy nhiều hoặc mùi hương liệu nồng gây kích ứng • Thùng carton giao tới hay bị rách góc/móp méo nếu không bọc kỹ</p></div><div class="ai-sec"><h4>6. Gợi ý nội dung SEO, Ảnh bìa &amp; Video chuyển đổi</h4><p>Quay test kéo giãn độ dai 4 lớp khi thấm nước trực tiếp trên video • Cân trọng lượng thùng / đếm rõ số tờ thực tế ngay trên ảnh bìa • Cam kết giấy nguyên sinh không tẩy trắng, an toàn cho da em bé</p></div></div>
+      </div>
+    </section>
+    <section class="sa-tab-panel" id="panel_shopee" style="display:none">
+      <!-- 1. Toàn cảnh thị trường -->
+      <div class="sa-panel">
+        <div class="sa-sub">Phân tích chuẩn đa sàn: <strong>🟠 Sàn Cam (Shopee)</strong> <span class="mode-badge live">LIVE API</span></div>
+        <h2 class="sa-title">Toàn cảnh thị trường</h2>
+        <div class="sa-hint">Nguồn thu thập: AddLiveTag Market API (LIVE). Các mục API chưa cung cấp được đánh dấu <code>(API đang phát triển)</code>.</div>
+
+        <div class="alert-row">
+          <div class="alert-card warn"><div class="alert-title">Độ phủ lịch sử cần lưu ý</div><div class="alert-desc">56.67% sản phẩm có đủ lịch sử cho số liệu 30 ngày.</div></div>
+          <div class="alert-card ok"><div class="alert-title">Khớp đúng cụm từ</div><div class="alert-desc">Chuẩn hóa theo từ khóa &amp; loại nhiễu giữa các sàn.</div></div>
+          <div class="alert-card info"><div class="alert-title">Phạm vi dữ liệu nguồn</div><div class="alert-desc">Đang thống kê 30 SP từ 25 shop đang bán.</div></div>
+          <div class="alert-card warn"><div class="alert-title">Quà tặng &amp; SKU giá 0-2k</div><div class="alert-desc">Phát hiện 0 SKU quà tặng; đã tách khỏi Giá trung bình.</div></div>
+        </div>
+
+        <div class="overview-split">
+          <div class="blue-ocean-card">
+            <div class="bo-caption">Điểm Đại dương xanh</div>
+            <div class="bo-score-line"><span class="bo-num" style="color:#10b981">93</span><span class="bo-den">/ 100</span></div>
+            <div class="bo-badge" style="color:#10b981;background:rgba(16,185,129,.18)">Đại dương xanh</div>
+            <div class="bo-track"><div class="bo-fill" style="width:93%;background:#10b981"></div></div>
+            <p class="bo-note">Tổng hợp từ độ phân tán HHI (0.0459), tỷ lệ có đơn (100.0%) và dư địa shop ngoài Mall (73.3%).</p>
+          </div>
+
+          <div class="kpi-panel">
+            <div class="kpi-panel-head">Chỉ số toàn cảnh</div>
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-lbl">SP khớp từ khóa</div><div class="kpi-val blue">30</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Shop đang bán</div><div class="kpi-val blue">25</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Lượt bán lũy kế</div><div class="kpi-val purple">433,593</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Doanh thu ước tính</div><div class="kpi-val slate">167.979.752.391 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Giá trung bình</div><div class="kpi-val amber">5.156.622 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Khoảng giá nguồn</div><div class="kpi-val amber" style="font-size:14px">84.001 đ – 99.999.999 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Tỷ lệ có bán</div><div class="kpi-val green">100.0%</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Sản phẩm có lượt bán</div><div class="kpi-val green">30</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">HHI (Độ tập trung)</div><div class="kpi-val slate">0,0459</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Hoa hồng trung bình</div><span class="kpi-val slate">6,6%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Danh sách sản phẩm + Bộ lọc tương tác -->
+      <div class="sa-panel">
+        <div class="table-toolbar">
+          <div>
+            <h3 style="margin:0;font-size:15px">📦 Danh sách sản phẩm (30 SKU)</h3>
+            <span class="sa-hint">Sắp xếp, lọc nhanh theo tên, loại gian hàng hoặc xuất CSV.</span>
+          </div>
+          <div class="filter-controls">
+            <input type="text" class="ctrl-input" placeholder="Tìm tên SP..." oninput="filterTabTable('shopee', this.value, null)" />
+            <select class="ctrl-select" onchange="filterTabTable('shopee', null, this.value)">
+              <option value="all">Tất cả Shop</option>
+              <option value="mall">Chỉ Mall</option>
+              <option value="nogift">Ẩn Quà tặng</option>
+            </select>
+            <button type="button" class="ctrl-btn" onclick="exportTabCsv('shopee')">⬇ Tải CSV</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table id="tbl_shopee">
+            <thead><tr><th>Sản phẩm</th><th>Sàn</th><th>Gian hàng</th><th>Giá bán</th><th>Lượt bán</th><th>Doanh thu ước tính</th><th>Hoa hồng</th><th>KOC</th><th>Sao</th></tr></thead>
+            <tbody>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[combo gia đình] - mua 2 bịch gvs posy 10 cuộn 3 lớp có lõi - không lõi mềm mịn, tiết kiệm cho gia đình" data-gmv="11070238000" data-sold="79642" data-price="139000">
+          <td><a href="https://shopee.vn/product/658242548/24058606414" target="_blank" rel="noopener">[COMBO GIA ĐÌNH] - MUA 2 BỊCH GVS POSY 10 CUỘN 3 LỚP CÓ LÕI - KHÔNG LÕI mềm mịn, tiết kiệm cho gia đình</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>POSY VIET NAM STORE</td>
+          <td>139.000 đ</td>
+          <td>79,642</td>
+          <td><strong>11.070.238.000 đ</strong></td>
+          <td>9.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="handin cáp sạc nhanh 30cm cho pin dự phòng nhỏ gọn dễ mang theo phù hợp sạc điện thoại và thiết bị di động" data-gmv="10099999899" data-sold="101" data-price="99999999">
+          <td><a href="https://shopee.vn/product/1503624621/51762600795" target="_blank" rel="noopener">Handin Cáp Sạc Nhanh 30cm Cho Pin Dự Phòng Nhỏ Gọn Dễ Mang Theo Phù Hợp Sạc Điện Thoại Và Thiết Bị Di Động</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Handin Tech VN</td>
+          <td>99.999.999 đ</td>
+          <td>101</td>
+          <td><strong>10.099.999.899 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.7★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ chính hãng ] giày adidas samba og đủ màu, giày thể thao nam nữ basic phối màu siêu đẹp. full box" data-gmv="8495750000" data-sold="9995" data-price="850000">
+          <td><a href="https://shopee.vn/product/1665456965/41928525191" target="_blank" rel="noopener">[ Chính Hãng ] Giày Adidas Samba OG Đủ Màu, Giày Thể Thao Nam Nữ Basic Phối Màu Siêu Đẹp. Full Box</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>KCV Sneaker</td>
+          <td>850.000 đ</td>
+          <td>9,995</td>
+          <td><strong>8.495.750.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng 48 hộp sữa dinh dưỡng flex giàu canxi không lactoza 180ml[ có thể nhận bao bì cũ/mới]" data-gmv="8025508512" data-sold="17493" data-price="458784">
+          <td><a href="https://shopee.vn/product/975865932/46503186909" target="_blank" rel="noopener">Thùng 48 Hộp Sữa Dinh Dưỡng Flex Giàu Canxi Không Lactoza 180ml[ Có thể nhận bao bì cũ/mới]</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>vinamilk_official <span class="mall-pill">Mall</span></td>
+          <td>458.784 đ</td>
+          <td>17,493</td>
+          <td><strong>8.025.508.512 đ</strong></td>
+          <td>5.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ chính hãng ] giày adidas samba white pink đủ size full box" data-gmv="7552650000" data-sold="7193" data-price="1050000">
+          <td><a href="https://shopee.vn/product/645076300/49218016442" target="_blank" rel="noopener">[ Chính Hãng ] Giày Adidas Samba White Pink Đủ Size Full Box</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Zo Sneaker </td>
+          <td>1.050.000 đ</td>
+          <td>7,193</td>
+          <td><strong>7.552.650.000 đ</strong></td>
+          <td>9.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="khăn giấy rút treo tường bông sen vàng 1152 tờ (tặng kèm móc treo)" data-gmv="6719997000" data-sold="52093" data-price="129000">
+          <td><a href="https://shopee.vn/product/796123153/25219635609" target="_blank" rel="noopener">Khăn Giấy Rút Treo Tường Bông Sen Vàng 1152 Tờ (Tặng kèm móc treo)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Bông Sen Vàng Official Store <span class="mall-pill">Mall</span></td>
+          <td>129.000 đ</td>
+          <td>52,093</td>
+          <td><strong>6.719.997.000 đ</strong></td>
+          <td>12.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giường vali gấp gọn spa | giường vali inox | giường chân gỗ | giường vali chân sắt | dùng trong tattoo, phun xăm thẩm mỹ" data-gmv="6513000000" data-sold="5010" data-price="1300000">
+          <td><a href="https://shopee.vn/product/1323766662/29357029703" target="_blank" rel="noopener">Giường Vali Gấp Gọn Spa | Giường Vali Inox | Giường Chân Gỗ | Giường Vali Chân Sắt | Dùng Trong Tattoo, Phun Xăm Thẩm Mỹ</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Thiết BịBeauty</td>
+          <td>1.300.000 đ</td>
+          <td>5,010</td>
+          <td><strong>6.513.000.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.8★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ giày chính hãng ] giày pewsii onitsuka tiger 66 đủ màu hot nam nữ phối đồ cực đẹp, full box." data-gmv="6004800000" data-sold="5004" data-price="1200000">
+          <td><a href="https://shopee.vn/product/1793024821/56911333596" target="_blank" rel="noopener">[ Giày Chính Hãng ] Giày Pewsii Onitsuka Tiger 66 Đủ Màu Hot Nam Nữ Phối Đồ Cực Đẹp, Full Box.</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>PEWSII SNEAKER</td>
+          <td>1.200.000 đ</td>
+          <td>5,004</td>
+          <td><strong>6.004.800.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="máy tăm nước cầm tay 4 chế độ yawashi y66 - pin 2000 mah bình nước 300ml bảo hành 2 năm" data-gmv="5991198000" data-sold="10002" data-price="599000">
+          <td><a href="https://shopee.vn/product/1691223737/56468817011" target="_blank" rel="noopener">Máy Tăm Nước cầm tay 4 chế độ YAWASHI Y66 - Pin 2000 mAh Bình nước 300ml Bảo Hành 2 Năm</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Yawashi123</td>
+          <td>599.000 đ</td>
+          <td>10,002</td>
+          <td><strong>5.991.198.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[37] máy chạy bộ fujisuma fj-66 là dòng máy chạy bộ thương gia đẳng cấp chuyên nghiệp" data-gmv="5920200000" data-sold="414" data-price="14300000">
+          <td><a href="https://shopee.vn/product/1019466693/43681850213" target="_blank" rel="noopener">[37] Máy chạy bộ Fujisuma FJ-66 là dòng máy chạy bộ thương gia đẳng cấp chuyên nghiệp</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>boannguyn186</td>
+          <td>14.300.000 đ</td>
+          <td>414</td>
+          <td><strong>5.920.200.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.4★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ chính hãng ] giày pewsii adidas samba đủ mẫu đủ size 36-44 dễ phối đồ cực hot cực đẹp full box." data-gmv="5758050000" data-sold="5007" data-price="1150000">
+          <td><a href="https://shopee.vn/product/1793024821/48962957546" target="_blank" rel="noopener">[ Chính Hãng ] Giày Pewsii Adidas Samba Đủ Mẫu Đủ Size 36-44 Dễ Phối Đồ Cực Hot Cực Đẹp Full Box.</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>PEWSII SNEAKER</td>
+          <td>1.150.000 đ</td>
+          <td>5,007</td>
+          <td><strong>5.758.050.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giày samba classic nam nữ, giày thể thao samba các màu nam nữ hàng đẹp full box bill" data-gmv="5748794000" data-sold="20981" data-price="274000">
+          <td><a href="https://shopee.vn/product/370134257/44522551792" target="_blank" rel="noopener">Giày samba classic nam nữ, Giày thể thao samba các màu nam nữ hàng đẹp Full box bill</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>No1 Sneaker</td>
+          <td>274.000 đ</td>
+          <td>20,981</td>
+          <td><strong>5.748.794.000 đ</strong></td>
+          <td>14.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giày thể thao full  trắng cổ thấp , giày sneaker full trắng nam nữ tặng full box." data-gmv="5517477000" data-sold="20979" data-price="263000">
+          <td><a href="https://shopee.vn/product/1665469197/50212737662" target="_blank" rel="noopener">Giày thể thao full  trắng cổ thấp , Giày Sneaker Full Trắng Nam nữ tặng full box.</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Peandi Store</td>
+          <td>263.000 đ</td>
+          <td>20,979</td>
+          <td><strong>5.517.477.000 đ</strong></td>
+          <td>7.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng 12 hộp sữa tươi vinamilk green farm cao đạm, không lactose - hộp 250ml" data-gmv="5292505008" data-sold="15624" data-price="338742">
+          <td><a href="https://shopee.vn/product/975865932/29620523788" target="_blank" rel="noopener">Thùng 12 hộp Sữa tươi Vinamilk Green Farm cao đạm, không lactose - hộp 250ml</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>vinamilk_official <span class="mall-pill">Mall</span></td>
+          <td>338.742 đ</td>
+          <td>15,624</td>
+          <td><strong>5.292.505.008 đ</strong></td>
+          <td>5.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="tế bào gốc laksmira,phục hồi hàn quốc hộp 10 lọ laksmira stem cell solution (bảo nguyên store)" data-gmv="4762065000" data-sold="8835" data-price="539000">
+          <td><a href="https://shopee.vn/product/122583961/16925516913" target="_blank" rel="noopener">Tế Bào Gốc Laksmira,Phục Hồi Hàn Quốc Hộp 10 Lọ Laksmira Stem Cell Solution (Bảo Nguyên store)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Bảo Nguyên spa equipment store</td>
+          <td>539.000 đ</td>
+          <td>8,835</td>
+          <td><strong>4.762.065.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="máy tiệt trùng uv đa năng kamidi lux 2 tích hợp lắc sữa đun nước lấy nước tự động gọn nhẹ siêu tiện lợi, bảo hành 2 năm" data-gmv="4687270000" data-sold="1015" data-price="4618000">
+          <td><a href="https://shopee.vn/product/281262248/48061370617" target="_blank" rel="noopener">Máy Tiệt Trùng UV Đa Năng Kamidi Lux 2 Tích Hợp Lắc Sữa Đun Nước Lấy Nước Tự Động Gọn Nhẹ Siêu Tiện Lợi, Bảo Hành 2 Năm</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Cừu Be Bé</td>
+          <td>4.618.000 đ</td>
+          <td>1,015</td>
+          <td><strong>4.687.270.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giá đỡ cốc xpanse / giá đỡ tai nghe" data-gmv="4596000000" data-sold="766" data-price="6000000">
+          <td><a href="https://shopee.vn/product/1291239413/40834566558" target="_blank" rel="noopener">Giá đỡ cốc xpanse / Giá đỡ tai nghe</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Xpanse store</td>
+          <td>6.000.000 đ</td>
+          <td>766</td>
+          <td><strong>4.596.000.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="(movaa 2025) bình sữa moyuum mov.aa 160ml / 250ml trơn, hoạ tiết mẫu mới nhất 2025" data-gmv="4590459000" data-sold="10001" data-price="459000">
+          <td><a href="https://shopee.vn/product/1893237280/40482784565" target="_blank" rel="noopener">(MOVAA 2025) Bình sữa Moyuum Mov.aa 160ml / 250ml trơn, hoạ tiết mẫu mới nhất 2025</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Hệ Thống Cửa Hàng Mẹ &amp; Bé.</td>
+          <td>459.000 đ</td>
+          <td>10,001</td>
+          <td><strong>4.590.459.000 đ</strong></td>
+          <td>0.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="đai quấn nóng rung kết hợp 3 chế độ massage đánh tan mỡ bụng, đai quấn giảm béo, thon gọn bụng" data-gmv="4555200000" data-sold="7008" data-price="650000">
+          <td><a href="https://shopee.vn/product/976079974/24423380217" target="_blank" rel="noopener">Đai Quấn Nóng Rung Kết Hợp 3 Chế Độ Massage Đánh Tan Mỡ Bụng, Đai Quấn Giảm Béo, Thon Gọn Bụng</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>HAN STORE SPA</td>
+          <td>650.000 đ</td>
+          <td>7,008</td>
+          <td><strong>4.555.200.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng 48 hộp sữa tươi tiệt trùng th true milk hilo vị tự nhiên 180 ml (180 ml x 48)" data-gmv="4554203379" data-sold="7557" data-price="602647">
+          <td><a href="https://shopee.vn/product/626294568/15536628136" target="_blank" rel="noopener">Thùng 48 hộp sữa tươi tiệt trùng TH true MILK HILO vị tự nhiên 180 ml (180 ml x 48)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TH true mart Official Store <span class="mall-pill">Mall</span></td>
+          <td>602.647 đ</td>
+          <td>7,557</td>
+          <td><strong>4.554.203.379 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giấy vệ sinh treo tường topgia đa sắc đa năng từ bột giấy thiên nhiên, 1280tờ/4lớp" data-gmv="4537146013" data-sold="54013" data-price="84001">
+          <td><a href="https://shopee.vn/product/1016604648/23552060269" target="_blank" rel="noopener">Giấy vệ sinh treo tường TopGia đa sắc đa năng từ bột giấy thiên nhiên, 1280tờ/4lớp</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TopGia HCM Store</td>
+          <td>84.001 đ</td>
+          <td>54,013</td>
+          <td><strong>4.537.146.013 đ</strong></td>
+          <td>17.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="tjean lò nướng hơi nước  không dầu 18l , cảm ứng màu ,lò nướng gia dụng đa chức năng(12 tháng)" data-gmv="4407240000" data-sold="760" data-price="5799000">
+          <td><a href="https://shopee.vn/product/1205969633/50552102840" target="_blank" rel="noopener">TJean Lò nướng hơi nước  không dầu 18L , cảm ứng màu ,Lò nướng gia dụng đa chức năng(12 tháng)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TJean Official Store <span class="mall-pill">Mall</span></td>
+          <td>5.799.000 đ</td>
+          <td>760</td>
+          <td><strong>4.407.240.000 đ</strong></td>
+          <td>9.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[combo gia đình] điện thoại oppo a6c 4gb/128gb - hàng mới nguyên seal" data-gmv="4305400000" data-sold="418" data-price="10300000">
+          <td><a href="https://shopee.vn/product/1718095895/54118873594" target="_blank" rel="noopener">[Combo Gia Đình] Điện thoại Oppo A6C 4GB/128GB - Hàng Mới Nguyên Seal</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Thủy Chi Mobile Store</td>
+          <td>10.300.000 đ</td>
+          <td>418</td>
+          <td><strong>4.305.400.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="khăn giấy vệ sinh treo tường tiểu hạ topgia 1000 tờ làm từ bột gỗ thiên nhiên, an toàn, 6 bịch hoặc 10 bịch" data-gmv="4297323158" data-sold="51158" data-price="84001">
+          <td><a href="https://shopee.vn/product/729014007/24491019937" target="_blank" rel="noopener">Khăn giấy vệ sinh treo tường Tiểu Hạ TopGia 1000 tờ làm từ bột gỗ thiên nhiên, an toàn, 6 bịch hoặc 10 bịch</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TopGia HCM</td>
+          <td>84.001 đ</td>
+          <td>51,158</td>
+          <td><strong>4.297.323.158 đ</strong></td>
+          <td>10.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng sữa uống dinh dưỡng dielac grow plus 110ml (sữa non) - lốc 4 hộp" data-gmv="4209912000" data-sold="8353" data-price="504000">
+          <td><a href="https://shopee.vn/product/27495839/42270076520" target="_blank" rel="noopener">Thùng Sữa uống dinh dưỡng Dielac Grow Plus 110ml (Sữa Non) - Lốc 4 hộp</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Con Cưng Official Store <span class="mall-pill">Mall</span></td>
+          <td>504.000 đ</td>
+          <td>8,353</td>
+          <td><strong>4.209.912.000 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="combo 2 hộp 10 mặt nạ vải tencel emmie dưỡng sáng cấp ẩm làm dịu da (phiên bản nâng cấp 25gx20 + có định hình)" data-gmv="4208729088" data-sold="8952" data-price="470144">
+          <td><a href="https://shopee.vn/product/52045633/24142123223" target="_blank" rel="noopener">COMBO 2 Hộp 10 Mặt nạ Vải Tencel Emmie Dưỡng Sáng Cấp Ẩm Làm Dịu Da (Phiên bản nâng cấp 25gx20 + Có định hình)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Emmié By Happy Skin</td>
+          <td>470.144 đ</td>
+          <td>8,952</td>
+          <td><strong>4.208.729.088 đ</strong></td>
+          <td>7.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="combo 2 thùng sữa lúa mạch nestle milo dạng hộp 12 lốc x(4x110 ml)" data-gmv="3959415000" data-sold="6255" data-price="633000">
+          <td><a href="https://shopee.vn/product/108166524/46166569796" target="_blank" rel="noopener">Combo 2 Thùng Sữa lúa mạch Nestle MILO dạng hộp 12 lốc x(4x110 ml)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Nestlé Chính hãng</td>
+          <td>633.000 đ</td>
+          <td>6,255</td>
+          <td><strong>3.959.415.000 đ</strong></td>
+          <td>5.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="thùng sữa uống dinh dưỡng optimum gold 110ml (lốc 4 hộp) new" data-gmv="3889982976" data-sold="7939" data-price="489984">
+          <td><a href="https://shopee.vn/product/27495839/27941981440" target="_blank" rel="noopener">Thùng Sữa uống dinh dưỡng Optimum Gold 110ml (Lốc 4 hộp) new</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>Con Cưng Official Store <span class="mall-pill">Mall</span></td>
+          <td>489.984 đ</td>
+          <td>7,939</td>
+          <td><strong>3.889.982.976 đ</strong></td>
+          <td>10.0%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="[livestream] thùng 48 hộp sữa tươi tiệt trùng th true milk hilo 180ml (48 hộp)" data-gmv="3877879358" data-sold="6113" data-price="634366">
+          <td><a href="https://shopee.vn/product/626294568/27805056693" target="_blank" rel="noopener">[LIVESTREAM] Thùng 48 hộp sữa tươi tiệt trùng TH True Milk HILO 180ml (48 hộp)</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>TH true mart Official Store <span class="mall-pill">Mall</span></td>
+          <td>634.366 đ</td>
+          <td>6,113</td>
+          <td><strong>3.877.879.358 đ</strong></td>
+          <td>2.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="tủ hấp khăn 1 tầng, 2 tầng towel warmer | máy hấp tiệt trùng khăn, tủ hấp đá nóng, tiệt trùng dụng cụ y tế bằng tia uv" data-gmv="3831360000" data-sold="4912" data-price="780000">
+          <td><a href="https://shopee.vn/product/976079974/24223354214" target="_blank" rel="noopener">Tủ Hấp Khăn 1 Tầng, 2 Tầng TOWEL WARMER | Máy Hấp Tiệt Trùng Khăn, Tủ Hấp Đá Nóng, Tiệt Trùng Dụng Cụ Y Tế Bằng Tia UV</a></td>
+          <td><span class="plat-pill shopee">SHOPEE</span></td>
+          <td>HAN STORE SPA</td>
+          <td>780.000 đ</td>
+          <td>4,912</td>
+          <td><strong>3.831.360.000 đ</strong></td>
+          <td>4.5%</td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.8★</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Phân bố khoảng giá 6 dải + Top Shop CR5 -->
+      <div class="grid2">
+        <div class="sa-panel" style="margin-bottom:0">
+          <h3 style="margin:0 0 10px;font-size:15px">📊 Phân bố theo khoảng giá (6 dải · Highlight Sweet Spot)</h3>
+          
+        <div class="bin-row sweet">
+          <div class="bin-lbl">84.001 – 16.736.666 đ <span class="sweet-tag">Sweet Spot</span></div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (96.7%)</span><div class="mini-track"><div class="mini-fill blue" style="width:96.7%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (94.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:94.0%"></div></div></div>
+          </div>
+          <div class="bin-val">157.879.752.492 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">16.736.667 – 33.389.332 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">33.389.333 – 50.041.998 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">50.041.999 – 66.694.664 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">66.694.665 – 83.347.330 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">83.347.331 – 99.999.999 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (3.3%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3.3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (6.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:6.0%"></div></div></div>
+          </div>
+          <div class="bin-val">10.099.999.899 đ</div>
+        </div>
+        </div>
+        <div class="sa-panel" style="margin-bottom:0;overflow-x:auto">
+          <h3 style="margin:0 0 10px;font-size:15px">🏪 Top Shop trong mẫu (25 Shop)</h3>
+          <table>
+            <thead><tr><th>Shop</th><th>Loại</th><th>SKU</th><th>Đã bán</th><th>GMV</th><th>Thị phần</th></tr></thead>
+            <tbody><tr><td><strong>vinamilk_official</strong></td><td>🏢 Mall</td><td>2</td><td>33,117</td><td>13.318.013.520 đ</td><td><span class='share-pill'>7.9%</span></td></tr><tr><td><strong>PEWSII SNEAKER</strong></td><td>Shop Thường</td><td>2</td><td>10,011</td><td>11.762.850.000 đ</td><td><span class='share-pill'>7.0%</span></td></tr><tr><td><strong>POSY VIET NAM STORE</strong></td><td>Shop Thường</td><td>1</td><td>79,642</td><td>11.070.238.000 đ</td><td><span class='share-pill'>6.6%</span></td></tr><tr><td><strong>Handin Tech VN</strong></td><td>Shop Thường</td><td>1</td><td>101</td><td>10.099.999.899 đ</td><td><span class='share-pill'>6.0%</span></td></tr><tr><td><strong>KCV Sneaker</strong></td><td>Shop Thường</td><td>1</td><td>9,995</td><td>8.495.750.000 đ</td><td><span class='share-pill'>5.1%</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 10 Chỉ số phân bố & Cạnh tranh -->
+      <div class="sa-panel" style="margin-top:14px">
+        <h3 style="margin:0 0 12px;font-size:15px">📐 Phân bố chi tiết nguồn hàng, Shop &amp; Kênh bán</h3>
+        <div class="dist-grid">
+        <div class="dist-card">
+          <div class="dist-top"><span>Thị phần Top #1 Shop</span><span class="dist-val">7.9%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:7.9%"></div></div>
+          <div class="dist-sub">vinamilk_official</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 3 Shop (CR3)</span><span class="dist-val">21.5%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:21.5%"></div></div>
+          <div class="dist-sub">Tổng GMV 3 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 5 Shop (CR5)</span><span class="dist-val">32.6%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:32.6%"></div></div>
+          <div class="dist-sub">Tổng GMV 5 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Doanh thu Mall</span><span class="dist-val">24.4%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:24.4%"></div></div>
+          <div class="dist-sub">8/30 SKU là Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dư địa Shop Thường (Non-Mall)</span><span class="dist-val">75.6%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:75.6%"></div></div>
+          <div class="dist-sub">Thị phần thuộc shop ngoài Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dải giá ngọt (Sweet Spot GMV)</span><span class="dist-val">94.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:94.0%"></div></div>
+          <div class="dist-sub">84.001 – 16.736.666 đ</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ lệ SP đạt Rating &gt;= 4.7★</span><span class="dist-val">90.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:90.0%"></div></div>
+          <div class="dist-sub">Chất lượng đánh giá trung bình toàn mẫu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tín hiệu Hoa hồng Affiliate</span><span class="dist-val">6,6%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:26.4%"></div></div>
+          <div class="dist-sub">Mức hoa hồng KOC/Affiliate</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Mật độ KOC / Creator</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div></div>
+      </div>
+
+      <!-- 5. Tình trạng đáp ứng API theo sàn -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🔌 Trạng thái trường dữ liệu API cho "🟠 Sàn Cam (Shopee)"</h3>
+        <div class="caps-grid"><div class="cap-item"><span>Sản phẩm khớp từ khóa</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Thống kê gian hàng (Shop / Mall)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Lượt bán 30 ngày</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Doanh thu ước tính (GMV)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Giá trung bình & Khoảng giá</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Tỷ lệ có bán & HHI</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Hoa hồng Affiliate (%)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Độ phủ lịch sử giá/bán 30 ngày</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Số lượng KOC gắn giỏ hàng</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Lượng tìm kiếm từ khóa / tháng</span><span class="api-dev">(API đang phát triển)</span></div></div>
+      </div>
+
+      <!-- 6. Phân tích AI chuyên sâu -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🧠 Phân tích thị trường chuyên sâu theo cấu trúc chuẩn</h3>
+        <div class="ai-grid"><div class="ai-sec"><h4>1. Đánh giá tổng quan quy mô &amp; sức cầu</h4><p>Từ khóa &#x27;giá trung bình &quot;hộp giấy gỗ&quot;&#x27; đạt 70 SKU từ 64 shop, tổng 462,780 lượt bán tương ứng 169.023.321.577 đ. Tỷ lệ có bán đạt 84.3% (59 sản phẩm phát sinh đơn), Điểm Đại dương xanh đạt 91/100 (Đại dương xanh).</p></div><div class="ai-sec"><h4>2. Phân khúc giá &amp; Dải giá ngọt (Sweet Spot)</h4><p>Giá trung bình toàn mẫu là 2.446.060 đ (khoảng giá 12.000 đ – 99.999.999 đ, đã tách 2 mẫu quà tặng giá thấp). Dải giá tập trung doanh thu cao nhất nằm ở mức 12.000 – 16.676.665 đ.</p></div><div class="ai-sec"><h4>3. Mức độ cạnh tranh &amp; Tỷ trọng Shop Mall</h4><p>Chỉ số tập trung HHI toàn thị trường ở mức 0.0454 (Mall chiếm 24.2% doanh thu). Top 3 shop dẫn đầu giữ 21.4% GMV — Sàn dẫn đầu về GMV trong mẫu hiện tại là SHOPEE.</p></div><div class="ai-sec"><h4>4. Hoa hồng Affiliate &amp; Tín hiệu KOC</h4><p>Sàn Cam &amp; Sàn Đen hỗ trợ dữ liệu hoa hồng trung bình 6,6%; trên Sàn Xanh (Lazada) các trường Hoa hồng Affiliate &amp; KOC hiện ghi nhận trạng thái (API đang phát triển).</p></div><div class="ai-sec"><h4>5. Điểm yếu đối thủ từ phản hồi khách hàng (VOC 1★–3★)</h4><p>Giấy mỏng, dễ rách khi gặp nước hoặc kéo bị đứt lắt nhắt • Số tờ thực tế trên một gói/thùng ít hơn mô tả quảng cáo • Bị bụi giấy nhiều hoặc mùi hương liệu nồng gây kích ứng • Thùng carton giao tới hay bị rách góc/móp méo nếu không bọc kỹ</p></div><div class="ai-sec"><h4>6. Gợi ý nội dung SEO, Ảnh bìa &amp; Video chuyển đổi</h4><p>Quay test kéo giãn độ dai 4 lớp khi thấm nước trực tiếp trên video • Cân trọng lượng thùng / đếm rõ số tờ thực tế ngay trên ảnh bìa • Cam kết giấy nguyên sinh không tẩy trắng, an toàn cho da em bé</p></div></div>
+      </div>
+    </section>
+    <section class="sa-tab-panel" id="panel_lazada" style="display:none">
+      <!-- 1. Toàn cảnh thị trường -->
+      <div class="sa-panel">
+        <div class="sa-sub">Phân tích chuẩn đa sàn: <strong>🔵 Sàn Xanh (Lazada)</strong> <span class="mode-badge live">LIVE API</span></div>
+        <h2 class="sa-title">Toàn cảnh thị trường</h2>
+        <div class="sa-hint">Nguồn thu thập: Apify Lazada Scraper (memo23~lazada-scraper · LIVE). Các mục API chưa cung cấp được đánh dấu <code>(API đang phát triển)</code>.</div>
+
+        <div class="alert-row">
+          <div class="alert-card warn"><div class="alert-title">Độ phủ lịch sử cần lưu ý</div><div class="alert-desc">Độ phủ lịch sử 30d: (API đang phát triển)</div></div>
+          <div class="alert-card ok"><div class="alert-title">Khớp đúng cụm từ</div><div class="alert-desc">Chuẩn hóa theo từ khóa &amp; loại nhiễu giữa các sàn.</div></div>
+          <div class="alert-card info"><div class="alert-title">Phạm vi dữ liệu nguồn</div><div class="alert-desc">Đang thống kê 20 SP từ 20 shop đang bán.</div></div>
+          <div class="alert-card warn"><div class="alert-title">Quà tặng &amp; SKU giá 0-2k</div><div class="alert-desc">Phát hiện 2 SKU quà tặng; đã tách khỏi Giá trung bình.</div></div>
+        </div>
+
+        <div class="overview-split">
+          <div class="blue-ocean-card">
+            <div class="bo-caption">Điểm Đại dương xanh</div>
+            <div class="bo-score-line"><span class="bo-num" style="color:#10b981">79</span><span class="bo-den">/ 100</span></div>
+            <div class="bo-badge" style="color:#10b981;background:rgba(16,185,129,.18)">Đại dương xanh</div>
+            <div class="bo-track"><div class="bo-fill" style="width:79%;background:#10b981"></div></div>
+            <p class="bo-note">Tổng hợp từ độ phân tán HHI (0.1767), tỷ lệ có đơn (55.0%) và dư địa shop ngoài Mall (90.0%).</p>
+          </div>
+
+          <div class="kpi-panel">
+            <div class="kpi-panel-head">Chỉ số toàn cảnh</div>
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-lbl">SP khớp từ khóa</div><div class="kpi-val blue">20</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Shop đang bán</div><div class="kpi-val blue">20</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Lượt bán lũy kế</div><div class="kpi-val purple">2,413</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Doanh thu ước tính</div><div class="kpi-val slate">181.713.733 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Giá trung bình</div><div class="kpi-val amber">304.228 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Khoảng giá nguồn</div><div class="kpi-val amber" style="font-size:14px">12.000 đ – 1.211.000 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Tỷ lệ có bán</div><div class="kpi-val green">55.0%</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Sản phẩm có lượt bán</div><div class="kpi-val green">11</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">HHI (Độ tập trung)</div><div class="kpi-val slate">0,1767</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Hoa hồng trung bình</div><span class="api-dev">(API đang phát triển)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Danh sách sản phẩm + Bộ lọc tương tác -->
+      <div class="sa-panel">
+        <div class="table-toolbar">
+          <div>
+            <h3 style="margin:0;font-size:15px">📦 Danh sách sản phẩm (20 SKU)</h3>
+            <span class="sa-hint">Sắp xếp, lọc nhanh theo tên, loại gian hàng hoặc xuất CSV.</span>
+          </div>
+          <div class="filter-controls">
+            <input type="text" class="ctrl-input" placeholder="Tìm tên SP..." oninput="filterTabTable('lazada', this.value, null)" />
+            <select class="ctrl-select" onchange="filterTabTable('lazada', null, this.value)">
+              <option value="all">Tất cả Shop</option>
+              <option value="mall">Chỉ Mall</option>
+              <option value="nogift">Ẩn Quà tặng</option>
+            </select>
+            <button type="button" class="ctrl-btn" onclick="exportTabCsv('lazada')">⬇ Tải CSV</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table id="tbl_lazada">
+            <thead><tr><th>Sản phẩm</th><th>Sàn</th><th>Gian hàng</th><th>Giá bán</th><th>Lượt bán</th><th>Doanh thu ước tính</th><th>Hoa hồng</th><th>KOC</th><th>Sao</th></tr></thead>
+            <tbody>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="wooden paper holder, kitchen paper holder for rolling paper towels - giba" data-gmv="52000000" data-sold="1300" data-price="40000">
+          <td><a href="https://www.lazada.vn/products/pdp-i1566205985.html" target="_blank" rel="noopener">Wooden Paper Holder, Kitchen Paper Holder for Rolling Paper Towels - Giba</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Tiệm gỗ GiBa</td>
+          <td>40.000 đ</td>
+          <td>1,300</td>
+          <td><strong>52.000.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.9★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="swan has 5 forks (plates) made of 304 stainless steel -- swan has no forks - elegant fruit eating accessories set." data-gmv="32816000" data-sold="293" data-price="112000">
+          <td><a href="https://www.lazada.vn/products/pdp-i296004744.html" target="_blank" rel="noopener">Swan Has 5 Forks (Plates) Made of 304 Stainless Steel -- Swan Has No Forks - Elegant Fruit Eating Accessories Set.</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Gia dụng HIEU HIEN </td>
+          <td>112.000 đ</td>
+          <td>293</td>
+          <td><strong>32.816.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.82★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="zhongluhaoqiang | large vintage lockable wooden storage box" data-gmv="29022000" data-sold="42" data-price="691000">
+          <td><a href="https://www.lazada.vn/products/pdp-i13388622857.html" target="_blank" rel="noopener">ZHONGLUHAOQIANG | Large Vintage Lockable Wooden Storage Box</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>DreamHouse Mart</td>
+          <td>691.000 đ</td>
+          <td>42</td>
+          <td><strong>29.022.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="katakill(1000ml) – 350 sc is cool and refreshing, safe and effective, free gift: 1 super magnesium zinc 500g" data-gmv="29019000" data-sold="51" data-price="569000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3300780637.html" target="_blank" rel="noopener">Katakill(1000ml) – 350 Sc Is Cool and Refreshing, Safe and Effective, Free Gift: 1 Super Magnesium Zinc 500g</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>vitalfarmvietnam</td>
+          <td>569.000 đ</td>
+          <td>51</td>
+          <td><strong>29.019.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="(american product) desitin purple maximum strength anti-chamption cream 113 grams can be used for newborn children" data-gmv="15582000" data-sold="98" data-price="159000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3129917149.html" target="_blank" rel="noopener">(American Product) Desitin Purple Maximum Strength Anti-Chamption Cream 113 Grams Can Be Used for Newborn Children</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Tiệm của Bơ - Hàng Mỹ Uy Tín Giá Tốt</td>
+          <td>159.000 đ</td>
+          <td>98</td>
+          <td><strong>15.582.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="lactobacillus reuteri probiotics help supplement beneficial bacteria, improve the intestinal microflora, and reduce digestive disorders. - 5ml" data-gmv="7562000" data-sold="19" data-price="398000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3036393205.html" target="_blank" rel="noopener">Lactobacillus Reuteri Probiotics Help Supplement Beneficial Bacteria, Improve the Intestinal Microflora, and Reduce Digestive Disorders. - 5ml</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Special Kid</td>
+          <td>398.000 đ</td>
+          <td>19</td>
+          <td><strong>7.562.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="decal có camera, decal khu vực có camera quan sát, sticker cảnh báo có camera đang hoạt động cctv in operation" data-gmv="6096000" data-sold="508" data-price="12000">
+          <td><a href="https://www.lazada.vn/products/pdp-i2493680639.html" target="_blank" rel="noopener">Decal Có Camera, Decal Khu Vực Có Camera Quan Sát, Sticker Cảnh Báo Có Camera đang hoạt động CCTV in Operation</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Home &amp; Decal 68</td>
+          <td>12.000 đ</td>
+          <td>508</td>
+          <td><strong>6.096.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="elbbkg thực tế xách tay cơ khí quy mô chính xác quay số cho phòng tắm cá nhân có trọng lượng nhu cầu" data-gmv="5159733" data-sold="31" data-price="166443">
+          <td><a href="https://www.lazada.vn/products/pdp-i13397358687.html" target="_blank" rel="noopener">Elbbkg Thực tế xách tay cơ khí quy mô chính xác quay số cho phòng tắm cá nhân có trọng lượng nhu cầu</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Elbbkg  Vietnam</td>
+          <td>166.443 đ</td>
+          <td>31</td>
+          <td><strong>5.159.733 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="0" data-title="seastina elegant wooden lid tissue box for home office car use multi-purpose storage" data-gmv="1700000" data-sold="50" data-price="34000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3174451745.html" target="_blank" rel="noopener">SeasTina Elegant Wooden Lid Tissue Box for Home Office Car Use Multi-Purpose Storage</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>SeasTina MALL <span class="mall-pill">Mall</span></td>
+          <td>34.000 đ</td>
+          <td>50</td>
+          <td><strong>1.700.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.81★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="juxianyou | multifunctional wooden storage box real wood drawers" data-gmv="1445000" data-sold="5" data-price="289000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3325000035.html" target="_blank" rel="noopener">JUXIANYOU | Multifunctional Wooden Storage Box Real Wood Drawers</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Sansheng Home</td>
+          <td>289.000 đ</td>
+          <td>5</td>
+          <td><strong>1.445.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.5★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="diaper rash cream children sudo cream" data-gmv="1312000" data-sold="16" data-price="82000">
+          <td><a href="https://www.lazada.vn/products/pdp-i2147742665.html" target="_blank" rel="noopener">Diaper Rash Cream children Sudo cream</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>RioKids22</td>
+          <td>82.000 đ</td>
+          <td>16</td>
+          <td><strong>1.312.000 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="1" data-gift="1" data-title="gemih gỗ hộp đựng giấy ăn hình ông già noel. mẫu quà tặng xe trượt tuyết giá đựng khăn giấy bằng gỗ.  chủ đề giáng sinh hộp đựng khăn ăn giáng sinh trang trí giáng sinh" data-gmv="0" data-sold="0" data-price="58000">
+          <td><a href="https://www.lazada.vn/products/pdp-i13524188959.html" target="_blank" rel="noopener">GEMIH Gỗ Hộp đựng giấy ăn hình ông già Noel. Mẫu quà tặng Xe trượt tuyết Giá đựng khăn giấy bằng gỗ.  Chủ đề Giáng sinh Hộp đựng khăn ăn Giáng sinh Trang trí Giáng sinh</a> <span class="mode-badge sandbox">Quà tặng</span></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>YYlingx Home Living Mall <span class="mall-pill">Mall</span></td>
+          <td>58.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="1" data-title="gonovo d gỗ hộp đựng giấy ăn hình ông già noel. xe trượt tuyết mẫu quà tặng hộp đựng khăn ăn giáng sinh quà tặng chủ đề giáng sinh giá đựng khăn giấy bằng gỗ. trang trí giáng sinh" data-gmv="0" data-sold="0" data-price="66000">
+          <td><a href="https://www.lazada.vn/products/pdp-i13529810466.html" target="_blank" rel="noopener">GONOVO D Gỗ Hộp đựng giấy ăn hình ông già Noel. Xe trượt tuyết Mẫu quà tặng Hộp đựng khăn ăn Giáng sinh Quà tặng Chủ đề Giáng sinh Giá đựng khăn giấy bằng gỗ. Trang trí Giáng sinh</a> <span class="mode-badge sandbox">Quà tặng</span></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>GONOVO D</td>
+          <td>66.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="mới trung quốc-phong cách đơn giản óc chó màu mô hộp hộ gia đình rắn gỗ phòng khách lưu trữ carton bằng gỗ mô hộp lưu trữ" data-gmv="0" data-sold="0" data-price="75660">
+          <td><a href="https://www.lazada.vn/products/pdp-i13477871604.html" target="_blank" rel="noopener">Mới Trung Quốc-Phong cách đơn giản óc chó màu mô hộp hộ gia đình rắn GỖ PHÒNG KHÁCH lưu trữ carton bằng gỗ mô hộp lưu trữ</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>E-WOITD VN Store</td>
+          <td>75.660 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="multifunctional solid wood storage box rectangular" data-gmv="0" data-sold="0" data-price="160000">
+          <td><a href="https://www.lazada.vn/products/pdp-i13487216035.html" target="_blank" rel="noopener">Multifunctional Solid Wood Storage Box Rectangular</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Lazada Global</td>
+          <td>160.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="yinxiangkongjian | retro wooden storage box" data-gmv="0" data-sold="0" data-price="534000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3324794704.html" target="_blank" rel="noopener">YINXIANGKONGJIAN | Retro Wooden Storage Box</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Impression Space Soft Furnishings</td>
+          <td>534.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="xiaofengxian | multi-functional large capacity real wood float storage box" data-gmv="0" data-sold="0" data-price="1211000">
+          <td><a href="https://www.lazada.vn/products/pdp-i13396154329.html" target="_blank" rel="noopener">XIAOFENGXIAN | Multi-functional Large Capacity Real Wood Float Storage Box</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Xiaofengxian Global</td>
+          <td>1.211.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="yili | vintage wooden handheld storage box" data-gmv="0" data-sold="0" data-price="593000">
+          <td><a href="https://www.lazada.vn/products/pdp-i3325041152.html" target="_blank" rel="noopener">YILI | Vintage Wooden Handheld Storage Box</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>YILIDECO Home</td>
+          <td>593.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="japa viil 110sc - treats fungus, blight, powdery mildew, young fruit rot and leaf blight (240ml bottle)" data-gmv="0" data-sold="0" data-price="85000">
+          <td><a href="https://www.lazada.vn/products/pdp-i13509473269.html" target="_blank" rel="noopener">Japa Viil 110Sc - Treats Fungus, Blight, Powdery Mildew, Young Fruit Rot and Leaf Blight (240ml Bottle)</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>VTNN Minh Phong</td>
+          <td>85.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="nhỏ mũi iliadin dành cho các bé - hàng singapor nts" data-gmv="0" data-sold="0" data-price="265000">
+          <td><a href="https://www.lazada.vn/products/pdp-i2407039956.html" target="_blank" rel="noopener">Nhỏ mũi Iliadin dành cho các bé - Hàng Singapor NTS</a></td>
+          <td><span class="plat-pill lazada">LAZADA</span></td>
+          <td>Dược Mỹ Phẩm Ngọc Tú</td>
+          <td>265.000 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>—</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Phân bố khoảng giá 6 dải + Top Shop CR5 -->
+      <div class="grid2">
+        <div class="sa-panel" style="margin-bottom:0">
+          <h3 style="margin:0 0 10px;font-size:15px">📊 Phân bố theo khoảng giá (6 dải · Highlight Sweet Spot)</h3>
+          
+        <div class="bin-row sweet">
+          <div class="bin-lbl">12.000 – 211.832 đ <span class="sweet-tag">Sweet Spot</span></div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (55.6%)</span><div class="mini-track"><div class="mini-fill blue" style="width:55.6%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (63.1%)</span><div class="mini-track"><div class="mini-fill green" style="width:63.1%"></div></div></div>
+          </div>
+          <div class="bin-val">114.665.733 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">211.833 – 411.665 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (16.7%)</span><div class="mini-track"><div class="mini-fill blue" style="width:16.7%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (5.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:5.0%"></div></div></div>
+          </div>
+          <div class="bin-val">9.007.000 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">411.666 – 611.498 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (16.7%)</span><div class="mini-track"><div class="mini-fill blue" style="width:16.7%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (16.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:16.0%"></div></div></div>
+          </div>
+          <div class="bin-val">29.019.000 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">611.499 – 811.331 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (5.6%)</span><div class="mini-track"><div class="mini-fill blue" style="width:5.6%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (16.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:16.0%"></div></div></div>
+          </div>
+          <div class="bin-val">29.022.000 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">811.332 – 1.011.164 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">1.011.165 – 1.211.000 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (5.6%)</span><div class="mini-track"><div class="mini-fill blue" style="width:5.6%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        </div>
+        <div class="sa-panel" style="margin-bottom:0;overflow-x:auto">
+          <h3 style="margin:0 0 10px;font-size:15px">🏪 Top Shop trong mẫu (20 Shop)</h3>
+          <table>
+            <thead><tr><th>Shop</th><th>Loại</th><th>SKU</th><th>Đã bán</th><th>GMV</th><th>Thị phần</th></tr></thead>
+            <tbody><tr><td><strong>Tiệm gỗ GiBa</strong></td><td>Shop Thường</td><td>1</td><td>1,300</td><td>52.000.000 đ</td><td><span class='share-pill'>28.6%</span></td></tr><tr><td><strong>Gia dụng HIEU HIEN </strong></td><td>Shop Thường</td><td>1</td><td>293</td><td>32.816.000 đ</td><td><span class='share-pill'>18.1%</span></td></tr><tr><td><strong>DreamHouse Mart</strong></td><td>Shop Thường</td><td>1</td><td>42</td><td>29.022.000 đ</td><td><span class='share-pill'>16.0%</span></td></tr><tr><td><strong>vitalfarmvietnam</strong></td><td>Shop Thường</td><td>1</td><td>51</td><td>29.019.000 đ</td><td><span class='share-pill'>16.0%</span></td></tr><tr><td><strong>Tiệm của Bơ - Hàng Mỹ Uy Tín Giá Tốt</strong></td><td>Shop Thường</td><td>1</td><td>98</td><td>15.582.000 đ</td><td><span class='share-pill'>8.6%</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 10 Chỉ số phân bố & Cạnh tranh -->
+      <div class="sa-panel" style="margin-top:14px">
+        <h3 style="margin:0 0 12px;font-size:15px">📐 Phân bố chi tiết nguồn hàng, Shop &amp; Kênh bán</h3>
+        <div class="dist-grid">
+        <div class="dist-card">
+          <div class="dist-top"><span>Thị phần Top #1 Shop</span><span class="dist-val">28.6%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:28.6%"></div></div>
+          <div class="dist-sub">Tiệm gỗ GiBa</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 3 Shop (CR3)</span><span class="dist-val">62.7%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:62.7%"></div></div>
+          <div class="dist-sub">Tổng GMV 3 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 5 Shop (CR5)</span><span class="dist-val">87.3%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:87.3%"></div></div>
+          <div class="dist-sub">Tổng GMV 5 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Doanh thu Mall</span><span class="dist-val">0.9%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0.9%"></div></div>
+          <div class="dist-sub">2/20 SKU là Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dư địa Shop Thường (Non-Mall)</span><span class="dist-val">99.1%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:99.1%"></div></div>
+          <div class="dist-sub">Thị phần thuộc shop ngoài Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dải giá ngọt (Sweet Spot GMV)</span><span class="dist-val">63.1%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:63.1%"></div></div>
+          <div class="dist-sub">12.000 – 211.832 đ</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ lệ SP đạt Rating &gt;= 4.7★</span><span class="dist-val">40.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:40.0%"></div></div>
+          <div class="dist-sub">Chất lượng đánh giá trung bình toàn mẫu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tín hiệu Hoa hồng Affiliate</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Mật độ KOC / Creator</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div></div>
+      </div>
+
+      <!-- 5. Tình trạng đáp ứng API theo sàn -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🔌 Trạng thái trường dữ liệu API cho "🔵 Sàn Xanh (Lazada)"</h3>
+        <div class="caps-grid"><div class="cap-item"><span>Sản phẩm khớp từ khóa</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Thống kê gian hàng (Shop / Mall)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Lượt bán 30 ngày</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Doanh thu ước tính (GMV)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Giá trung bình & Khoảng giá</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Tỷ lệ có bán & HHI</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Hoa hồng Affiliate (%)</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Độ phủ lịch sử giá/bán 30 ngày</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Số lượng KOC gắn giỏ hàng</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Lượng tìm kiếm từ khóa / tháng</span><span class="api-dev">(API đang phát triển)</span></div></div>
+      </div>
+
+      <!-- 6. Phân tích AI chuyên sâu -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🧠 Phân tích thị trường chuyên sâu theo cấu trúc chuẩn</h3>
+        <div class="ai-grid"><div class="ai-sec"><h4>1. Đánh giá tổng quan quy mô &amp; sức cầu</h4><p>Từ khóa &#x27;giá trung bình &quot;hộp giấy gỗ&quot;&#x27; đạt 70 SKU từ 64 shop, tổng 462,780 lượt bán tương ứng 169.023.321.577 đ. Tỷ lệ có bán đạt 84.3% (59 sản phẩm phát sinh đơn), Điểm Đại dương xanh đạt 91/100 (Đại dương xanh).</p></div><div class="ai-sec"><h4>2. Phân khúc giá &amp; Dải giá ngọt (Sweet Spot)</h4><p>Giá trung bình toàn mẫu là 2.446.060 đ (khoảng giá 12.000 đ – 99.999.999 đ, đã tách 2 mẫu quà tặng giá thấp). Dải giá tập trung doanh thu cao nhất nằm ở mức 12.000 – 16.676.665 đ.</p></div><div class="ai-sec"><h4>3. Mức độ cạnh tranh &amp; Tỷ trọng Shop Mall</h4><p>Chỉ số tập trung HHI toàn thị trường ở mức 0.0454 (Mall chiếm 24.2% doanh thu). Top 3 shop dẫn đầu giữ 21.4% GMV — Sàn dẫn đầu về GMV trong mẫu hiện tại là SHOPEE.</p></div><div class="ai-sec"><h4>4. Hoa hồng Affiliate &amp; Tín hiệu KOC</h4><p>Sàn Cam &amp; Sàn Đen hỗ trợ dữ liệu hoa hồng trung bình 6,6%; trên Sàn Xanh (Lazada) các trường Hoa hồng Affiliate &amp; KOC hiện ghi nhận trạng thái (API đang phát triển).</p></div><div class="ai-sec"><h4>5. Điểm yếu đối thủ từ phản hồi khách hàng (VOC 1★–3★)</h4><p>Giấy mỏng, dễ rách khi gặp nước hoặc kéo bị đứt lắt nhắt • Số tờ thực tế trên một gói/thùng ít hơn mô tả quảng cáo • Bị bụi giấy nhiều hoặc mùi hương liệu nồng gây kích ứng • Thùng carton giao tới hay bị rách góc/móp méo nếu không bọc kỹ</p></div><div class="ai-sec"><h4>6. Gợi ý nội dung SEO, Ảnh bìa &amp; Video chuyển đổi</h4><p>Quay test kéo giãn độ dai 4 lớp khi thấm nước trực tiếp trên video • Cân trọng lượng thùng / đếm rõ số tờ thực tế ngay trên ảnh bìa • Cam kết giấy nguyên sinh không tẩy trắng, an toàn cho da em bé</p></div></div>
+      </div>
+    </section>
+    <section class="sa-tab-panel" id="panel_tiktok_shop" style="display:none">
+      <!-- 1. Toàn cảnh thị trường -->
+      <div class="sa-panel">
+        <div class="sa-sub">Phân tích chuẩn đa sàn: <strong>⚫ Sàn Đen (TikTok Shop)</strong> <span class="mode-badge live">LIVE API</span></div>
+        <h2 class="sa-title">Toàn cảnh thị trường</h2>
+        <div class="sa-hint">Nguồn thu thập: Apify TikTok Shop (pro100chok~tiktok-shop-scraper-usage · LIVE). Các mục API chưa cung cấp được đánh dấu <code>(API đang phát triển)</code>.</div>
+
+        <div class="alert-row">
+          <div class="alert-card warn"><div class="alert-title">Độ phủ lịch sử cần lưu ý</div><div class="alert-desc">Độ phủ lịch sử 30d: (API đang phát triển)</div></div>
+          <div class="alert-card ok"><div class="alert-title">Khớp đúng cụm từ</div><div class="alert-desc">Chuẩn hóa theo từ khóa &amp; loại nhiễu giữa các sàn.</div></div>
+          <div class="alert-card info"><div class="alert-title">Phạm vi dữ liệu nguồn</div><div class="alert-desc">Đang thống kê 20 SP từ 19 shop đang bán.</div></div>
+          <div class="alert-card warn"><div class="alert-title">Quà tặng &amp; SKU giá 0-2k</div><div class="alert-desc">Phát hiện 0 SKU quà tặng; đã tách khỏi Giá trung bình.</div></div>
+        </div>
+
+        <div class="overview-split">
+          <div class="blue-ocean-card">
+            <div class="bo-caption">Điểm Đại dương xanh</div>
+            <div class="bo-score-line"><span class="bo-num" style="color:#10b981">84</span><span class="bo-den">/ 100</span></div>
+            <div class="bo-badge" style="color:#10b981;background:rgba(16,185,129,.18)">Đại dương xanh</div>
+            <div class="bo-track"><div class="bo-fill" style="width:84%;background:#10b981"></div></div>
+            <p class="bo-note">Tổng hợp từ độ phân tán HHI (0.3907), tỷ lệ có đơn (90.0%) và dư địa shop ngoài Mall (100.0%).</p>
+          </div>
+
+          <div class="kpi-panel">
+            <div class="kpi-panel-head">Chỉ số toàn cảnh</div>
+            <div class="kpi-grid">
+              <div class="kpi-box"><div class="kpi-lbl">SP khớp từ khóa</div><div class="kpi-val blue">20</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Shop đang bán</div><div class="kpi-val blue">19</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Lượt bán lũy kế</div><div class="kpi-val purple">26,774</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Doanh thu ước tính</div><div class="kpi-val slate">861.855.453 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Giá trung bình</div><div class="kpi-val amber">307.865 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Khoảng giá nguồn</div><div class="kpi-val amber" style="font-size:14px">21.954 đ – 3.974.797 đ</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Tỷ lệ có bán</div><div class="kpi-val green">90.0%</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Sản phẩm có lượt bán</div><div class="kpi-val green">18</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">HHI (Độ tập trung)</div><div class="kpi-val slate">0,3907</div></div>
+              <div class="kpi-box"><div class="kpi-lbl">Hoa hồng trung bình</div><span class="api-dev">(API đang phát triển)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Danh sách sản phẩm + Bộ lọc tương tác -->
+      <div class="sa-panel">
+        <div class="table-toolbar">
+          <div>
+            <h3 style="margin:0;font-size:15px">📦 Danh sách sản phẩm (20 SKU)</h3>
+            <span class="sa-hint">Sắp xếp, lọc nhanh theo tên, loại gian hàng hoặc xuất CSV.</span>
+          </div>
+          <div class="filter-controls">
+            <input type="text" class="ctrl-input" placeholder="Tìm tên SP..." oninput="filterTabTable('tiktok_shop', this.value, null)" />
+            <select class="ctrl-select" onchange="filterTabTable('tiktok_shop', null, this.value)">
+              <option value="all">Tất cả Shop</option>
+              <option value="mall">Chỉ Mall</option>
+              <option value="nogift">Ẩn Quà tặng</option>
+            </select>
+            <button type="button" class="ctrl-btn" onclick="exportTabCsv('tiktok_shop')">⬇ Tải CSV</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table id="tbl_tiktok_shop">
+            <thead><tr><th>Sản phẩm</th><th>Sàn</th><th>Gian hàng</th><th>Giá bán</th><th>Lượt bán</th><th>Doanh thu ước tính</th><th>Hoa hồng</th><th>KOC</th><th>Sao</th></tr></thead>
+            <tbody>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[combo 20] full size hộp carton nắp gài hộp giấy nắp cài đóng gói đầy đủ kích thước giá rẻ" data-gmv="495918906" data-sold="22589" data-price="21954">
+          <td><a href="https://shop.tiktok.com/vn/pdp/combo-10-hop-carton-nap-gai-dong-hang-qua-tang-gia-re/1731353437813049996" target="_blank" rel="noopener">[COMBO 20] Full size hộp carton nắp gài hộp giấy nắp cài đóng gói đầy đủ kích thước giá rẻ</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Hộp carton Super Box</td>
+          <td>21.954 đ</td>
+          <td>22,589</td>
+          <td><strong>495.918.906 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.5★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp giấy ăn gỗ hương cỡ lớn loại 1 - đục khắc hoa văn tinh xảo/ độc đáo - cth752" data-gmv="199177015" data-sold="1405" data-price="141763">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-giay-an-go-huong-co-dien-thiet-ke-sang-trong-doc-dao/1729578173182675437" target="_blank" rel="noopener">Hộp giấy ăn gỗ Hương cỡ lớn loại 1 - Đục Khắc Hoa Văn Tinh Xảo/ Độc Đáo - CTH752</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>HAHANCO Store</td>
+          <td>141.763 đ</td>
+          <td>1,405</td>
+          <td><strong>199.177.015 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.8★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="combo 4 món (hộp giấy, hộp chè, gạt tàn, lọ tăm)" data-gmv="36843744" data-sold="109" data-price="338016">
+          <td><a href="https://shop.tiktok.com/vn/pdp/combo-4-mon-tien-ich-thiet-ke-rong-doc-dao-ben-dep/1729917642290334041" target="_blank" rel="noopener">Combo 4 món (hộp giấy, hộp chè, gạt tàn, lọ tăm)</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Đồ Gỗ Nguyễn Chung</td>
+          <td>338.016 đ</td>
+          <td>109</td>
+          <td><strong>36.843.744 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.1★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp khăn giấy hũ đũa bằng gỗ màu vàng tre cao cấp đựng đũa, muỗng, giấy ăn - đồ gỗ woody" data-gmv="32942488" data-sold="188" data-price="175226">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-dung-dua-muong-giay-an-bang-go-tu-nhien-mau-vang-tre/1730559360976391130" target="_blank" rel="noopener">Hộp Khăn Giấy Hũ Đũa Bằng Gỗ Màu Vàng Tre Cao Cấp Đựng Đũa, Muỗng, Giấy Ăn - Đồ Gỗ WOODY</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>ĐỒ GỖ WOODY</td>
+          <td>175.226 đ</td>
+          <td>188</td>
+          <td><strong>32.942.488 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.8★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp gỗ nhiều kích thước" data-gmv="25130768" data-sold="494" data-price="50872">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-go-nhieu-kich-thuoc-cho-trang-suc-do-dung-ca-nhan/1729905930600745579" target="_blank" rel="noopener">Hộp gỗ nhiều kích thước</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Nội Thất Vạn Phúc</td>
+          <td>50.872 đ</td>
+          <td>494</td>
+          <td><strong>25.130.768 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.6★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="set 10 hộp kiểu gài pizza đa dạng size" data-gmv="22742600" data-sold="850" data-price="26756">
+          <td><a href="https://shop.tiktok.com/vn/pdp/set-10-hop-giay-nap-gai-pizza-da-dung-size-nho-cho-qua-tang/1732671173340267911" target="_blank" rel="noopener">Set 10 hộp kiểu gài pizza đa dạng size</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>thùng hộp carton Tín Phát</td>
+          <td>26.756 đ</td>
+          <td>850</td>
+          <td><strong>22.742.600 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.6★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp gỗ đựng đồ đủ kích thước" data-gmv="15261480" data-sold="540" data-price="28262">
+          <td><a href="https://shop.tiktok.com/vn/pdp/1734047941900797866" target="_blank" rel="noopener">Hộp gỗ đựng đồ đủ kích thước</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Decor Vạn phúc</td>
+          <td>28.262 đ</td>
+          <td>540</td>
+          <td><strong>15.261.480 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.5★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp đựng giấy ăn mặt gỗ thiết kế đơn giản sang trọng, hộp giấy vuông cho quán ăn nhà hàng nhiều size" data-gmv="10270395" data-sold="395" data-price="26001">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-dung-giay-an-mat-go-thiet-ke-sang-trong-nhieu-size/1736185651827279712" target="_blank" rel="noopener">Hộp Đựng Giấy Ăn Mặt Gỗ Thiết Kế Đơn Giản Sang Trọng, Hộp Giấy Vuông Cho Quán Ăn Nhà Hàng Nhiều Size</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Phúc Đan Living</td>
+          <td>26.001 đ</td>
+          <td>395</td>
+          <td><strong>10.270.395 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp giấy ăn bằng gỗ hương di lặc kéo bao tiền - hàng đẹp" data-gmv="5791481" data-sold="47" data-price="123223">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-dung-giay-an-bang-go-huong-di-lac-thiet-ke-sang-trong/1729873877738359342" target="_blank" rel="noopener">Hộp Giấy Ăn Bằng Gỗ Hương Di Lặc Kéo Bao Tiền - Hàng Đẹp</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>HTX ĐỒ GỖ MỸ NGHỆ VMC</td>
+          <td>123.223 đ</td>
+          <td>47</td>
+          <td><strong>5.791.481 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>3.1★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp khăn giấy bằng gỗ, giá đỡ chống bụi, thích hợp để đồ trang trí phòng khách, mã cls2404a giảm giá 30k đặt hàng 150k" data-gmv="5165290" data-sold="26" data-price="198665">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-khan-giay-bang-go-thiet-ke-sang-tao-tien-loi/1730310592232983235" target="_blank" rel="noopener">Hộp Khăn Giấy Bằng Gỗ, Giá Đỡ Chống Bụi, Thích Hợp Để Đồ Trang Trí Phòng Khách, Mã CLS2404A Giảm Giá 30k Đặt Hàng 150k</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>PleasureHunt</td>
+          <td>198.665 đ</td>
+          <td>26</td>
+          <td><strong>5.165.290 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>5.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp khăn giấy gỗ hương chạm viền triện cao cấp" data-gmv="4140966" data-sold="37" data-price="111918">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-giay-chu-nhat-go-huong-cao-cap-kich-thuoc-22x11-5x8-5-cm/1732825572389520857" target="_blank" rel="noopener">Hộp Khăn Giấy Gỗ Hương Chạm Viền Triện Cao Cấp</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Đồ Gỗ Tiến Diệp</td>
+          <td>111.918 đ</td>
+          <td>37</td>
+          <td><strong>4.140.966 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>4.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="giá tốt hộp khăn giấy gỗ phong cách cổ điển, hộp đựng khăn giấy để bàn, trang trí bàn cạnh giường, hộp lưu trữ, phụ kiện nhà bếp thanh toán khi nhận hàng (cod)" data-gmv="2926230" data-sold="15" data-price="195082">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-khan-giay-go-phong-cach-co-dien-trang-tri-ban-ngu-phu-kien-nha-bep/1734237284458529796" target="_blank" rel="noopener">Giá Tốt Hộp khăn giấy gỗ phong cách cổ điển, hộp đựng khăn giấy để bàn, trang trí bàn cạnh giường, hộp lưu trữ, phụ kiện nhà bếp Thanh toán khi nhận hàng (COD)</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>oielsgei-shop</td>
+          <td>195.082 đ</td>
+          <td>15</td>
+          <td><strong>2.926.230 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp khăn giấy gỗ tre hình chữ nhật màu trắng đen 21x13x9.5cm" data-gmv="1595352" data-sold="24" data-price="66473">
+          <td><a href="https://shop.tiktok.com/vn/pdp/1736700819562398915" target="_blank" rel="noopener">Hộp khăn giấy gỗ tre hình chữ nhật màu trắng đen 21x13x9.5cm</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Tín Phong Shoppp</td>
+          <td>66.473 đ</td>
+          <td>24</td>
+          <td><strong>1.595.352 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>3.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp giấy ăn gỗ hương cỡ lớn (đủ kiểu dáng) thiết kế tiện lợi đơn giản hiện đại nhẹ nhàng" data-gmv="1526160" data-sold="10" data-price="152616">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-giay-an-go-huong-cao-cap-thiet-ke-tien-loi-sang-trong/1729582651128121837" target="_blank" rel="noopener">Hộp Giấy Ăn Gỗ Hương Cỡ Lớn (Đủ Kiểu Dáng) Thiết Kế Tiện Lợi Đơn Giản Hiện Đại Nhẹ Nhàng</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>HAHANCO Store</td>
+          <td>152.616 đ</td>
+          <td>10</td>
+          <td><strong>1.526.160 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>3.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="tháp nhựa hoa sen giả gỗ 3 tầng , kệ bày bia nước ngọt bánh kẹo, kệ trưng bày lễ vật thờ cúng, trang trí bàn thờ" data-gmv="1383660" data-sold="36" data-price="38435">
+          <td><a href="https://shop.tiktok.com/vn/pdp/1738948547121939672" target="_blank" rel="noopener">Tháp Nhựa Hoa Sen Giả Gỗ 3 Tầng , Kệ Bày Bia Nước Ngọt Bánh Kẹo, Kệ Trưng Bày Lễ Vật Thờ Cúng, Trang Trí Bàn Thờ</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Tiệm Nhà Gạo 001</td>
+          <td>38.435 đ</td>
+          <td>36</td>
+          <td><strong>1.383.660 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="[ màu nâu hoặc đen ] hộp giấy da,hộp giấy da cho khách sạn, xe ô tô" data-gmv="536980" data-sold="5" data-price="107396">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-giay-da-cao-cap-thiet-ke-tien-loi-ben-dep-mau-nau-hoac-den/1731786961403218105" target="_blank" rel="noopener">[ Màu Nâu Hoặc Đen ] Hộp giấy da,Hộp giấy da cho khách sạn, xe ô tô</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Đồ Dùng Khách Sạn,Nhà Hàng</td>
+          <td>107.396 đ</td>
+          <td>5</td>
+          <td><strong>536.980 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp giấy ăn gỗ hương đá chạm khắc họa tiết rơi tinh xảo hộp đựng giấy vuông decor sang trọng" data-gmv="420543" data-sold="3" data-price="140181">
+          <td><a href="https://shop.tiktok.com/vn/pdp/1733920824274486648" target="_blank" rel="noopener">Hộp Giấy Ăn Gỗ Hương Đá Chạm Khắc Họa Tiết Rơi Tinh Xảo Hộp Đựng Giấy Vuông Decor Sang Trọng</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Tranh Gỗ Tuấn Anh</td>
+          <td>140.181 đ</td>
+          <td>3</td>
+          <td><strong>420.543 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp giấy ăn gỗ hương dáng đơn giản" data-gmv="81395" data-sold="1" data-price="81395">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-giay-an-go-huong-dep-an-toan-cho-suc-khoe-moi-truong/1729581731849996915" target="_blank" rel="noopener">Hộp Giấy Ăn Gỗ Hương Dáng Đơn Giản</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>DiepLinh1922</td>
+          <td>81.395 đ</td>
+          <td>1</td>
+          <td><strong>81.395 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp giấy gỗ hương........" data-gmv="0" data-sold="0" data-price="3974797">
+          <td><a href="https://shop.tiktok.com/vn/pdp/hop-giay-go-huong-11-hop-nu-huong-san-ship-doi-tra-nhanh-gon/1732184111581334296" target="_blank" rel="noopener">Hộp giấy gỗ hương........</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Đồ Gỗ Mỹ Nghệ MK 2</td>
+          <td>3.974.797 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr>
+        <tr class="sku-row" data-mall="0" data-gift="0" data-title="hộp đựng giấy ăn gỗ hương đá sang trọng" data-gmv="0" data-sold="0" data-price="158268">
+          <td><a href="https://shop.tiktok.com/vn/pdp/1738866664113275975" target="_blank" rel="noopener">HỘP ĐỰNG GIẤY ĂN Gỗ Hương Đá sang trọng</a></td>
+          <td><span class="plat-pill tiktok_shop">TIKTOK_SHOP</span></td>
+          <td>Đồ Gỗ TIEP ANH</td>
+          <td>158.268 đ</td>
+          <td>0</td>
+          <td><strong>0 đ</strong></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td><span class="api-dev">(API đang phát triển)</span></td>
+          <td>0.0★</td>
+        </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Phân bố khoảng giá 6 dải + Top Shop CR5 -->
+      <div class="grid2">
+        <div class="sa-panel" style="margin-bottom:0">
+          <h3 style="margin:0 0 10px;font-size:15px">📊 Phân bố theo khoảng giá (6 dải · Highlight Sweet Spot)</h3>
+          
+        <div class="bin-row sweet">
+          <div class="bin-lbl">21.954 – 680.760 đ <span class="sweet-tag">Sweet Spot</span></div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (95.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:95.0%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (100.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:100.0%"></div></div></div>
+          </div>
+          <div class="bin-val">861.855.453 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">680.761 – 1.339.567 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">1.339.568 – 1.998.374 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">1.998.375 – 2.657.181 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">2.657.182 – 3.315.988 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (0.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:3%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        <div class="bin-row">
+          <div class="bin-lbl">3.315.989 – 3.974.797 đ</div>
+          <div class="bin-bars">
+            <div class="bin-line"><span class="mini-tag">SKU (5.0%)</span><div class="mini-track"><div class="mini-fill blue" style="width:5.0%"></div></div></div>
+            <div class="bin-line"><span class="mini-tag">GMV (0.0%)</span><div class="mini-track"><div class="mini-fill green" style="width:3%"></div></div></div>
+          </div>
+          <div class="bin-val">0 đ</div>
+        </div>
+        </div>
+        <div class="sa-panel" style="margin-bottom:0;overflow-x:auto">
+          <h3 style="margin:0 0 10px;font-size:15px">🏪 Top Shop trong mẫu (19 Shop)</h3>
+          <table>
+            <thead><tr><th>Shop</th><th>Loại</th><th>SKU</th><th>Đã bán</th><th>GMV</th><th>Thị phần</th></tr></thead>
+            <tbody><tr><td><strong>Hộp carton Super Box</strong></td><td>Shop Thường</td><td>1</td><td>22,589</td><td>495.918.906 đ</td><td><span class='share-pill'>57.5%</span></td></tr><tr><td><strong>HAHANCO Store</strong></td><td>Shop Thường</td><td>2</td><td>1,415</td><td>200.703.175 đ</td><td><span class='share-pill'>23.3%</span></td></tr><tr><td><strong>Đồ Gỗ Nguyễn Chung</strong></td><td>Shop Thường</td><td>1</td><td>109</td><td>36.843.744 đ</td><td><span class='share-pill'>4.3%</span></td></tr><tr><td><strong>ĐỒ GỖ WOODY</strong></td><td>Shop Thường</td><td>1</td><td>188</td><td>32.942.488 đ</td><td><span class='share-pill'>3.8%</span></td></tr><tr><td><strong>Nội Thất Vạn Phúc</strong></td><td>Shop Thường</td><td>1</td><td>494</td><td>25.130.768 đ</td><td><span class='share-pill'>2.9%</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. 10 Chỉ số phân bố & Cạnh tranh -->
+      <div class="sa-panel" style="margin-top:14px">
+        <h3 style="margin:0 0 12px;font-size:15px">📐 Phân bố chi tiết nguồn hàng, Shop &amp; Kênh bán</h3>
+        <div class="dist-grid">
+        <div class="dist-card">
+          <div class="dist-top"><span>Thị phần Top #1 Shop</span><span class="dist-val">57.5%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:57.5%"></div></div>
+          <div class="dist-sub">Hộp carton Super Box</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 3 Shop (CR3)</span><span class="dist-val">85.1%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:85.1%"></div></div>
+          <div class="dist-sub">Tổng GMV 3 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Độ tập trung Top 5 Shop (CR5)</span><span class="dist-val">91.8%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:91.8%"></div></div>
+          <div class="dist-sub">Tổng GMV 5 shop dẫn đầu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Doanh thu Mall</span><span class="dist-val">0.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">0/20 SKU là Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dư địa Shop Thường (Non-Mall)</span><span class="dist-val">100.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:100%"></div></div>
+          <div class="dist-sub">Thị phần thuộc shop ngoài Mall</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Dải giá ngọt (Sweet Spot GMV)</span><span class="dist-val">100.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:100%"></div></div>
+          <div class="dist-sub">21.954 – 680.760 đ</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ lệ SP đạt Rating &gt;= 4.7★</span><span class="dist-val">20.0%</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:20.0%"></div></div>
+          <div class="dist-sub">Chất lượng đánh giá trung bình toàn mẫu</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tín hiệu Hoa hồng Affiliate</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Mật độ KOC / Creator</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div>
+        <div class="dist-card">
+          <div class="dist-top"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div>
+          <div class="mini-track"><div class="mini-fill blue" style="width:0%"></div></div>
+          <div class="dist-sub">(API đang phát triển)</div>
+        </div></div>
+      </div>
+
+      <!-- 5. Tình trạng đáp ứng API theo sàn -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🔌 Trạng thái trường dữ liệu API cho "⚫ Sàn Đen (TikTok Shop)"</h3>
+        <div class="caps-grid"><div class="cap-item"><span>Sản phẩm khớp từ khóa</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Thống kê gian hàng (Shop / Mall)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Lượt bán 30 ngày</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Doanh thu ước tính (GMV)</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Giá trung bình & Khoảng giá</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Tỷ lệ có bán & HHI</span><span class="mode-badge live">Đang lấy được</span></div><div class="cap-item"><span>Hoa hồng Affiliate (%)</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Độ phủ lịch sử giá/bán 30 ngày</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Số lượng KOC gắn giỏ hàng</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Tỷ trọng Video vs Livestream</span><span class="api-dev">(API đang phát triển)</span></div><div class="cap-item"><span>Lượng tìm kiếm từ khóa / tháng</span><span class="api-dev">(API đang phát triển)</span></div></div>
+      </div>
+
+      <!-- 6. Phân tích AI chuyên sâu -->
+      <div class="sa-panel">
+        <h3 style="margin:0 0 10px;font-size:15px">🧠 Phân tích thị trường chuyên sâu theo cấu trúc chuẩn</h3>
+        <div class="ai-grid"><div class="ai-sec"><h4>1. Đánh giá tổng quan quy mô &amp; sức cầu</h4><p>Từ khóa &#x27;giá trung bình &quot;hộp giấy gỗ&quot;&#x27; đạt 70 SKU từ 64 shop, tổng 462,780 lượt bán tương ứng 169.023.321.577 đ. Tỷ lệ có bán đạt 84.3% (59 sản phẩm phát sinh đơn), Điểm Đại dương xanh đạt 91/100 (Đại dương xanh).</p></div><div class="ai-sec"><h4>2. Phân khúc giá &amp; Dải giá ngọt (Sweet Spot)</h4><p>Giá trung bình toàn mẫu là 2.446.060 đ (khoảng giá 12.000 đ – 99.999.999 đ, đã tách 2 mẫu quà tặng giá thấp). Dải giá tập trung doanh thu cao nhất nằm ở mức 12.000 – 16.676.665 đ.</p></div><div class="ai-sec"><h4>3. Mức độ cạnh tranh &amp; Tỷ trọng Shop Mall</h4><p>Chỉ số tập trung HHI toàn thị trường ở mức 0.0454 (Mall chiếm 24.2% doanh thu). Top 3 shop dẫn đầu giữ 21.4% GMV — Sàn dẫn đầu về GMV trong mẫu hiện tại là SHOPEE.</p></div><div class="ai-sec"><h4>4. Hoa hồng Affiliate &amp; Tín hiệu KOC</h4><p>Sàn Cam &amp; Sàn Đen hỗ trợ dữ liệu hoa hồng trung bình 6,6%; trên Sàn Xanh (Lazada) các trường Hoa hồng Affiliate &amp; KOC hiện ghi nhận trạng thái (API đang phát triển).</p></div><div class="ai-sec"><h4>5. Điểm yếu đối thủ từ phản hồi khách hàng (VOC 1★–3★)</h4><p>Giấy mỏng, dễ rách khi gặp nước hoặc kéo bị đứt lắt nhắt • Số tờ thực tế trên một gói/thùng ít hơn mô tả quảng cáo • Bị bụi giấy nhiều hoặc mùi hương liệu nồng gây kích ứng • Thùng carton giao tới hay bị rách góc/móp méo nếu không bọc kỹ</p></div><div class="ai-sec"><h4>6. Gợi ý nội dung SEO, Ảnh bìa &amp; Video chuyển đổi</h4><p>Quay test kéo giãn độ dai 4 lớp khi thấm nước trực tiếp trên video • Cân trọng lượng thùng / đếm rõ số tờ thực tế ngay trên ảnh bìa • Cam kết giấy nguyên sinh không tẩy trắng, an toàn cho da em bé</p></div></div>
+      </div>
+    </section>
+    <section class="sa-tab-panel" id="panel_logs" style="display:none">
+      <div class="sa-panel">
+        <h2 class="sa-title">🪵 Logs Toàn Bộ Request / Response &amp; Cách Xử Lý Dữ Liệu</h2>
+        <div class="sa-hint">Mỗi API key hoặc token trong URL/Headers được che tự động dạng <code>ab***1234</code> để an toàn khi xuất báo cáo hoặc đẩy Git.</div>
+
+        <div class="sub-card" style="margin-top:12px">
+          <div class="sub-card-head">🧮 Bảng Truy Vết Công Thức Ra Số Liệu Thực Tế Của Lần Chạy Này</div>
+          <table>
+            <thead><tr><th>Phạm vi</th><th>Công thức Giá TB (Tách quà tặng)</th><th>Công thức HHI</th><th>Công thức Điểm Đại Dương Xanh (/100)</th></tr></thead>
+            <tbody>
+        <tr>
+          <td><strong>TỔNG HỢP 3 SÀN</strong></td>
+          <td><code>sum(68 non-gift prices) / 68 = 2.446.060 đ</code></td>
+          <td><code>sum((shop_gmv / 169.023.321.577 đ)^2 across 64 shops) = 0.0454</code></td>
+          <td><code>HHI_pts(40.0) + Demand_pts(29.5) + NonMall_pts(21.4) = 91/100</code></td>
+        </tr>
+        <tr>
+          <td><strong>TIKTOK_SHOP</strong></td>
+          <td><code>sum(20 non-gift prices) / 20 = 307.865 đ</code></td>
+          <td><code>sum((shop_gmv / 861.855.453 đ)^2 across 19 shops) = 0.3907</code></td>
+          <td><code>HHI_pts(27.4) + Demand_pts(31.5) + NonMall_pts(25.0) = 84/100</code></td>
+        </tr>
+        <tr>
+          <td><strong>SHOPEE</strong></td>
+          <td><code>sum(30 non-gift prices) / 30 = 5.156.622 đ</code></td>
+          <td><code>sum((shop_gmv / 167.979.752.391 đ)^2 across 25 shops) = 0.0459</code></td>
+          <td><code>HHI_pts(40.0) + Demand_pts(35.0) + NonMall_pts(18.3) = 93/100</code></td>
+        </tr>
+        <tr>
+          <td><strong>LAZADA</strong></td>
+          <td><code>sum(18 non-gift prices) / 18 = 304.228 đ</code></td>
+          <td><code>sum((shop_gmv / 181.713.733 đ)^2 across 20 shops) = 0.1767</code></td>
+          <td><code>HHI_pts(37.0) + Demand_pts(19.2) + NonMall_pts(22.5) = 79/100</code></td>
+        </tr></tbody>
+          </table>
+        </div>
+
+        
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#1</span>
+              <strong style="color:#f8fafc">telegram_receive_request</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_telegram_liaison &bull; 911 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP -</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (0 records)</div>
+              <pre class="code-pre">{}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#2</span>
+              <strong style="color:#f8fafc">interpret_chairman_brief</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_brief_officer &bull; 2 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge partial">COMPUTED</span>
+              <span class="mono-pill">HTTP -</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (0 records)</div>
+              <pre class="code-pre">{}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#3</span>
+              <strong style="color:#f8fafc">serper_ecommerce_search</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_market_strategist &bull; 2950 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP 200</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;url&quot;: &quot;https://google.serper.dev/search&quot;,
+  &quot;headers&quot;: {
+    &quot;X-API-KEY&quot;: &quot;36***6753&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;q&quot;: &quot;site:shopee.vn OR site:lazada.vn giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;,
+    &quot;gl&quot;: &quot;vn&quot;,
+    &quot;hl&quot;: &quot;vi&quot;,
+    &quot;num&quot;: 8
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (8 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 200,
+  &quot;records_received&quot;: 8,
+  &quot;warning&quot;: &quot;&quot;,
+  &quot;raw_sample&quot;: {
+    &quot;organic_sample&quot;: [
+      {
+        &quot;title&quot;: &quot;Hộp đựng khăn giấy sáng tạo RGFV, Hộp giấy gỗ sang ...&quot;,
+        &quot;link&quot;: &quot;https://shopee.vn/H%E1%BB%99p-%C4%91%E1%BB%B1ng-kh%C4%83n-gi%E1%BA%A5y-s%C3%A1ng-t%E1%BA%A1o-RGFV-H%E1%BB%99p-gi%E1%BA%A5y-g%E1%BB%97-sang-tr%E1%BB%8Dng-nh%E1%BA%B9-c%E1%BB%95-%C4%91i%E1%BB%83n-Thi%E1%BA%BFt-k%E1%BA%BF-v%C3%A1y-n%E1%BB%AF-c%E1%BB%95-%C4%91%E1%BA%A1i-Phong-c%C3%A1ch-Trung-Qu%E1%BB%91c-m%E1%BB%9Bi-H%E1%BB%99p-%C4%91%E1%BB%B1ng-kh%C4%83n-gi%E1%BA%A5y-m%E1%BA%B7t-m%E1%BB%8Bn-m%C3%A0ng-T%C3%A1i-%C4%91%E1%BB%8Bnh-v%E1%BB%8B-ng%C3%B4i-nh%C3%A0-m%E1%BB%9Bi-i.1261399614.40636717519&quot;,
+        &quot;snippet&quot;: &quot;Mua Hộp đựng khăn giấy sáng tạo RGFV, Hộp giấy gỗ sang trọng nhẹ cổ điển, Thiết kế váy nữ cổ đại Phong cách Trung Quốc mới Hộp đựng khăn giấy mặt mịn màng ...&quot;
+      },
+      {
+        &quot;title&quot;: &quot;Hộp Đựng Giấy Ăn Để Bàn Có Ngăn Để Đồ Đa Năng ...&quot;,
+        &quot;link&quot;: &quot;https://shopee.vn/H%E1%BB%99p-%C4%90%E1%BB%B1ng-Gi%E1%BA%A5y-%C4%82n-%C4%90%E1%BB%83-B%C3%A0n-C%C3%B3-Ng%C4%83n-%C4%90%E1%BB%83-%C4%90%E1%BB%93-%C4%90a-N%C4%83ng-H%E1%BB%99p-Kh%C4%83n-Gi%E1%BA%A5y-N%E1%BA%AFp-G%E1%BB%97-i.315753687.19769518194&quot;,
+        &quot;snippet&quot;: &quot;... Trung Cổ Sáng Tạo Pháp Phòng Khách Lưu Trữ Để Bàn Hộp Giấy Hút Từ Tính181.500₫ · 15.Hộp Giấy Gỗ ADOR Nhiều Kích Thước, Hộp Đựng Khăn Giấy Bằng Gỗ, Hộp Khăn ...&quot;
+      }
+    ],
+    &quot;relatedSearches&quot;: []
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Gửi truy vấn đa sàn Google VN (`gl=vn`, `hl=vi`) tới Serper.dev.</li><li>2. Trích xuất 0 cụm từ khóa tìm kiếm liên quan (`relatedSearches`) làm ma trận mở rộng.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#4</span>
+              <strong style="color:#f8fafc">apify_tiktok_shop_search</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_tiktok_hunter &bull; 7656 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP 201</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;url&quot;: &quot;https://api.apify.com/v2/acts/pro100chok~tiktok-shop-scraper-usage/run-sync-get-dataset-items?token=ap***ncdX&amp;limit=20&quot;,
+  &quot;headers&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;region&quot;: &quot;vn&quot;,
+    &quot;scrapeType&quot;: &quot;search&quot;,
+    &quot;searchKeywords&quot;: [
+      &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;
+    ],
+    &quot;maxItems&quot;: 20,
+    &quot;sortBy&quot;: &quot;best_sellers&quot;
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (20 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 201,
+  &quot;records_received&quot;: 20,
+  &quot;warning&quot;: &quot;&quot;,
+  &quot;raw_sample&quot;: [
+    {
+      &quot;type&quot;: &quot;product_card&quot;,
+      &quot;productId&quot;: &quot;1732184111581334296&quot;,
+      &quot;title&quot;: &quot;Hộp giấy gỗ hương........&quot;,
+      &quot;productUrl&quot;: &quot;https://shop.tiktok.com/vn/pdp/hop-giay-go-huong-11-hop-nu-huong-san-ship-doi-tra-nhanh-gon/1732184111581334296&quot;,
+      &quot;imageUrls&quot;: [
+        &quot;https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/2ff04b2ed487404e92438a45a5988a6d~tplv-o3syd03w52-crop-webp:1024:1024.webp?dr=15592&amp;t=555f072d&amp;ps=933b5bde&amp;shp=8dbd94bf&amp;shcp=a6e80448&amp;idc=my&amp;from=2378011839&quot;,
+        &quot;https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/2ff04b2ed487404e92438a45a5988a6d~tplv-o3syd03w52-crop-webp:1024:1024.webp?dr=15592&amp;t=555f072d&amp;ps=933b5bde&amp;shp=8dbd94bf&amp;shcp=a6e80448&amp;idc=my&amp;from=2378011839&quot;
+      ],
+      &quot;currentPrice&quot;: &quot;3974797&quot;,
+      &quot;originalPrice&quot;: null,
+      &quot;discountPercent&quot;: null,
+      &quot;salesVolume&quot;: 0,
+      &quot;rating&quot;: 0,
+      &quot;reviewCount&quot;: &quot;0&quot;,
+      &quot;sellerName&quot;: &quot;Đồ Gỗ Mỹ Nghệ MK 2&quot;,
+      &quot;tags&quot;: [],
+      &quot;searchRank&quot;: 1,
+      &quot;query&quot;: &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;,
+      &quot;storefront&quot;: &quot;vn&quot;,
+      &quot;currency&quot;: &quot;VND&quot;
+    },
+    {
+      &quot;type&quot;: &quot;product_card&quot;,
+      &quot;productId&quot;: &quot;1734237284458529796&quot;,
+      &quot;title&quot;: &quot;Giá Tốt Hộp khăn giấy gỗ phong cách cổ điển, hộp đựng khăn giấy để bàn, trang trí bàn cạnh giường, hộp lưu trữ, phụ kiện nhà bếp Thanh toán khi nhận hàng (COD)&quot;,
+      &quot;productUrl&quot;: &quot;https://shop.tiktok.com/vn/pdp/hop-khan-giay-go-phong-cach-co-dien-trang-tri-ban-ngu-phu-kien-nha-bep/1734237284458529796&quot;,
+      &quot;imageUrls&quot;: [
+        &quot;https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/6cb833769f2a4613a04ef0237fd51520~tplv-o3syd03w52-crop-webp:800:800.webp?dr=15592&amp;t=555f072d&amp;ps=933b5bde&amp;shp=8dbd94bf&amp;shcp=a6e80448&amp;idc=my&amp;from=2378011839&quot;,
+        &quot;https://p19-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/6cb833769f2a4613a04ef0237fd51520~tplv-o3syd03w52-crop-webp:800:800.webp?dr=15592&amp;t=555f072d&amp;ps=933b5bde&amp;shp=8dbd94bf&amp;shcp=a6e80448&amp;idc=my&amp;from=2378011839&quot;
+      ],
+      &quot;currentPrice&quot;: &quot;195082&quot;,
+      &quot;originalPrice&quot;: &quot;335191&quot;,
+      &quot;discountPercent&quot;: &quot;42%&quot;,
+      &quot;salesVolume&quot;: 15,
+      &quot;rating&quot;: 0,
+      &quot;reviewCount&quot;: &quot;0&quot;,
+      &quot;sellerName&quot;: &quot;oielsgei-shop&quot;,
+      &quot;tags&quot;: [],
+      &quot;searchRank&quot;: 2,
+      &quot;query&quot;: &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;,
+      &quot;storefront&quot;: &quot;vn&quot;,
+      &quot;currency&quot;: &quot;VND&quot;
+    }
+  ]
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Thu thập dataset TikTok Shop (VN) từ Actor `pro100chok~tiktok-shop-scraper-usage` (20 mục).</li><li>2. Ánh xạ `currentPrice`, `salesVolume`, `sellerName`, `rating`, `reviewCount` -&gt; tính GMV = price_vnd * salesVolume.</li><li>3. Kiểm tra thực tế payload: chỉ số KOC / Hoa hồng Affiliate / Video-Live / Lịch sử 30d nếu chưa có trong kết quả tìm kiếm sẽ đánh dấu minh bạch (API đang phát triển).</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#5</span>
+              <strong style="color:#f8fafc">addlivetag_market_search</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_shopee_hunter &bull; 8633 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP 200</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;url&quot;: &quot;https://data.addlivetag.com/search/market.php?q=gi%C3%A1+trung+b%C3%ACnh+%22h%E1%BB%99p+gi%E1%BA%A5y+g%E1%BB%97%22&amp;sort=revenue&amp;limit=30&amp;offset=0&quot;,
+  &quot;headers&quot;: {
+    &quot;X-API-Key&quot;: &quot;42***66f9&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;q&quot;: &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;,
+    &quot;sort&quot;: &quot;revenue&quot;,
+    &quot;limit&quot;: 30,
+    &quot;offset&quot;: 0
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (30 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 200,
+  &quot;records_received&quot;: 30,
+  &quot;warning&quot;: &quot;&quot;,
+  &quot;raw_sample&quot;: {
+    &quot;keys&quot;: [
+      &quot;query&quot;,
+      &quot;giftsExcluded&quot;,
+      &quot;market&quot;,
+      &quot;last30Days&quot;,
+      &quot;topShops&quot;,
+      &quot;products&quot;,
+      &quot;paging&quot;,
+      &quot;status&quot;,
+      &quot;cached&quot;,
+      &quot;tookMs&quot;,
+      &quot;scopeNote&quot;
+    ],
+    &quot;market&quot;: {
+      &quot;totalProducts&quot;: 6039633,
+      &quot;totalShops&quot;: 156044,
+      &quot;totalSold&quot;: 35160065,
+      &quot;totalRevenue&quot;: 5110088552925,
+      &quot;avgPrice&quot;: 302899,
+      &quot;minPrice&quot;: 1000,
+      &quot;maxPrice&quot;: 120000000,
+      &quot;avgCommissionRate&quot;: 0.0902,
+      &quot;maxCommissionRate&quot;: 0.88,
+      &quot;productsWithSales&quot;: 859220,
+      &quot;sellThroughRate&quot;: 0.1423,
+      &quot;hhi&quot;: 0.0011,
+      &quot;blueOceanScore&quot;: 33.4,
+      &quot;salesWindow&quot;: &quot;30d&quot;,
+      &quot;historicalSold&quot;: null,
+      &quot;note&quot;: &quot;totalSold/totalRevenue are LAST-30-DAYS figures: the source `sales` field is a rolling 30-day count, not all-time. No all-time source yet, so historicalSold is null.&quot;
+    },
+    &quot;last30Days&quot;: {
+      &quot;totalSold&quot;: 35160065,
+      &quot;totalRevenue&quot;: 5110088552925,
+      &quot;trackedProducts&quot;: 6039633,
+      &quot;coverage&quot;: 1,
+      &quot;note&quot;: &quot;Same numbers as `market`: both are last-30-days. Do not add the two blocks.&quot;
+    },
+    &quot;total_raw_items&quot;: 30,
+    &quot;sample_items&quot;: [
+      {
+        &quot;itemId&quot;: 24058606414,
+        &quot;productName&quot;: &quot;[COMBO GIA ĐÌNH] - MUA 2 BỊCH GVS POSY 10 CUỘN 3 LỚP CÓ LÕI - KHÔNG LÕI mềm mịn, tiết kiệm cho gia đình&quot;,
+        &quot;shopName&quot;: &quot;POSY VIET NAM STORE&quot;,
+        &quot;imageUrl&quot;: &quot;https://cf.shopee.vn/file/vn-11134207-81ztc-mw54p7z1pngtbc&quot;,
+        &quot;productLink&quot;: &quot;https://shopee.vn/product/658242548/24058606414&quot;,
+        &quot;price&quot;: 139000,
+        &quot;sales&quot;: 79642,
+        &quot;salesWindow&quot;: &quot;30d&quot;,
+        &quot;historicalSold&quot;: null,
+        &quot;sold7d&quot;: null,
+        &quot;sold30d&quot;: 79642,
+        &quot;revenueAll&quot;: 11070238000,
+        &quot;revenue30d&quot;: 11070238000,
+        &quot;priceMin&quot;: 129000,
+        &quot;priceMax&quot;: 141000,
+        &quot;priceCv&quot;: 0.0243,
+        &quot;growth&quot;: 1.6385,
+        &quot;daysTracked&quot;: 124,
+        &quot;commissionRate&quot;: 0.09,
+        &quot;shopId&quot;: 658242548,
+        &quot;catId&quot;: 100636,
+        &quot;rating&quot;: 4.9
+      },
+      {
+        &quot;itemId&quot;: 51762600795,
+        &quot;productName&quot;: &quot;Handin Cáp Sạc Nhanh 30cm Cho Pin Dự Phòng Nhỏ Gọn Dễ Mang Theo Phù Hợp Sạc Điện Thoại Và Thiết Bị Di Động&quot;,
+        &quot;shopName&quot;: &quot;Handin Tech VN&quot;,
+        &quot;imageUrl&quot;: &quot;https://cf.shopee.vn/file/vn-11134207-81ztc-mpro8smd9szvb3&quot;,
+        &quot;productLink&quot;: &quot;https://shopee.vn/product/1503624621/51762600795&quot;,
+        &quot;price&quot;: 99999999,
+        &quot;sales&quot;: 101,
+        &quot;salesWindow&quot;: &quot;30d&quot;,
+        &quot;historicalSold&quot;: null,
+        &quot;sold7d&quot;: null,
+        &quot;sold30d&quot;: 101,
+        &quot;revenueAll&quot;: 10099999899,
+        &quot;revenue30d&quot;: 10099999899,
+        &quot;priceMin&quot;: 99999999,
+        &quot;priceMax&quot;: 99999999,
+        &quot;priceCv&quot;: 0,
+        &quot;growth&quot;: 0,
+        &quot;daysTracked&quot;: 12,
+        &quot;commissionRate&quot;: 0.025,
+        &quot;shopId&quot;: 1503624621,
+        &quot;catId&quot;: 100013,
+        &quot;rating&quot;: 4.7
+      }
+    ]
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Bóc danh sách sản phẩm thật từ payload[&#x27;products&#x27;] (30 bản ghi, lấy 30 SKU) + block market/last30Days.</li><li>2. Chuẩn hóa camelCase Shopee: itemId, productName, shopId, shopName, price, sales -&gt; sold_30d, revenueAll -&gt; gmv_30d_vnd, commissionRate*100 -&gt; commission_pct (%).</li><li>3. Độ phủ lịch sử 30d đánh giá theo quy tắc AddLiveTag (`daysTracked &gt;= 8`); quà tặng &lt;= 2.000đ tách khỏi Giá trung bình.</li><li>4. KOC/Creator &amp; phân tách Video/Live nội sàn chưa có trên endpoint search -&gt; gắn cờ (API đang phát triển).</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#6</span>
+              <strong style="color:#f8fafc">addlivetag_product_batch</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_shopee_hunter &bull; 327 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP 200</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;url&quot;: &quot;https://data.addlivetag.com/product-data/product-data-batch.php&quot;,
+  &quot;headers&quot;: {
+    &quot;X-API-Key&quot;: &quot;42***66f9&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;itemIds&quot;: [
+      24058606414,
+      51762600795,
+      41928525191,
+      46503186909,
+      49218016442
+    ]
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (5 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 200,
+  &quot;records_received&quot;: 5,
+  &quot;warning&quot;: &quot;&quot;,
+  &quot;raw_sample&quot;: [
+    {
+      &quot;item_id&quot;: &quot;24058606414&quot;,
+      &quot;product_name&quot;: &quot;[COMBO GIA ĐÌNH] - MUA 2 BỊCH GVS POSY 10 CUỘN 3 LỚP CÓ LÕI - KHÔNG LÕI mềm mịn, tiết kiệm cho gia đình&quot;,
+      &quot;cat_name&quot;: &quot;Giấy vệ sinh&quot;,
+      &quot;price_vnd&quot;: 129000,
+      &quot;sales&quot;: 80884,
+      &quot;shopee_commission_pct&quot;: 8.0,
+      &quot;seller_commission_pct&quot;: 6.5,
+      &quot;total_commission_pct&quot;: 14.5,
+      &quot;is_xtra&quot;: true,
+      &quot;cap_vnd&quot;: 40000,
+      &quot;data_source&quot;: &quot;db&quot;,
+      &quot;price_stats&quot;: {
+        &quot;currentPrice&quot;: 129000,
+        &quot;minPrice&quot;: 100000,
+        &quot;maxPrice&quot;: 257000,
+        &quot;avgPrice&quot;: 132024.3956,
+        &quot;priceChange7d&quot;: -10000,
+        &quot;priceChange30d&quot;: -9000,
+        &quot;lastPriceUpdate&quot;: &quot;2026-12-09&quot;,
+        &quot;lowestPriceDate&quot;: null,
+        &quot;highestPriceDate&quot;: null
+      },
+      &quot;latest_price_history&quot;: {
+        &quot;price&quot;: 129000,
+        &quot;originalPrice&quot;: 129000,
+        &quot;discountPercent&quot;: 0,
+        &quot;currency&quot;: &quot;VND&quot;,
+        &quot;flashSale&quot;: false,
+        &quot;promotionId&quot;: null,
+        &quot;stockAvailable&quot;: 0,
+        &quot;recordedDate&quot;: &quot;2026-12-09&quot;,
+        &quot;recordedTime&quot;: &quot;2026-12-09 01:55:33&quot;
+      }
+    },
+    {
+      &quot;item_id&quot;: &quot;51762600795&quot;,
+      &quot;product_name&quot;: &quot;Handin Cáp Sạc Nhanh 30cm Cho Pin Dự Phòng Nhỏ Gọn Dễ Mang Theo Phù Hợp Sạc Điện Thoại Và Thiết Bị Di Động&quot;,
+      &quot;cat_name&quot;: &quot;Cáp, sạc &amp; bộ chuyển đổi&quot;,
+      &quot;price_vnd&quot;: 99999999,
+      &quot;sales&quot;: 99,
+      &quot;shopee_commission_pct&quot;: 2.5,
+      &quot;seller_commission_pct&quot;: 0.0,
+      &quot;total_commission_pct&quot;: 2.5,
+      &quot;is_xtra&quot;: false,
+      &quot;cap_vnd&quot;: 40000,
+      &quot;data_source&quot;: &quot;db_stale&quot;,
+      &quot;price_stats&quot;: {
+        &quot;currentPrice&quot;: 99999999,
+        &quot;minPrice&quot;: 99999999,
+        &quot;maxPrice&quot;: 99999999,
+        &quot;avgPrice&quot;: 99999999,
+        &quot;priceChange7d&quot;: 0,
+        &quot;priceChange30d&quot;: 0,
+        &quot;lastPriceUpdate&quot;: &quot;2026-11-15&quot;,
+        &quot;lowestPriceDate&quot;: null,
+        &quot;highestPriceDate&quot;: null
+      },
+      &quot;latest_price_history&quot;: {
+        &quot;price&quot;: 99999999,
+        &quot;originalPrice&quot;: 99999999,
+        &quot;discountPercent&quot;: 0,
+        &quot;currency&quot;: &quot;VND&quot;,
+        &quot;flashSale&quot;: false,
+        &quot;promotionId&quot;: null,
+        &quot;stockAvailable&quot;: 0,
+        &quot;recordedDate&quot;: &quot;2026-11-15&quot;,
+        &quot;recordedTime&quot;: &quot;2026-11-15 20:40:05&quot;
+      }
+    }
+  ]
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Gửi mảng itemIds (5 SKU) lên product-data-batch.php trong 1 HTTP POST.</li><li>2. Bóc `productInfo` từ `payload[&#x27;products&#x27;]`: shopeeRatePercent, sellerRatePercent, totalRatePercent, isXtra, catName, cap.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#7</span>
+              <strong style="color:#f8fafc">apify_lazada_search</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_lazada_hunter &bull; 9729 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP 201</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;url&quot;: &quot;https://api.apify.com/v2/acts/memo23~lazada-scraper/run-sync-get-dataset-items?token=ap***ncdX&amp;limit=20&quot;,
+  &quot;headers&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;searchQueries&quot;: [
+      &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;
+    ],
+    &quot;country&quot;: &quot;vn&quot;,
+    &quot;maxItems&quot;: 20,
+    &quot;scrapeDetails&quot;: false
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (20 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 201,
+  &quot;records_received&quot;: 20,
+  &quot;warning&quot;: &quot;&quot;,
+  &quot;raw_sample&quot;: [
+    {
+      &quot;name&quot;: &quot;GEMIH Gỗ Hộp đựng giấy ăn hình ông già Noel. Mẫu quà tặng Xe trượt tuyết Giá đựng khăn giấy bằng gỗ.  Chủ đề Giáng sinh Hộp đựng khăn ăn Giáng sinh Trang trí Giáng sinh&quot;,
+      &quot;image&quot;: &quot;https://sg-test-11.slatic.net/p/a06082075a9be996b72c56df1def7d92.jpg&quot;,
+      &quot;categories&quot;: &quot;12644 &gt; 12650 &gt; 10100068 &gt; 10100074&quot;,
+      &quot;brandName&quot;: &quot;YYlingx&quot;,
+      &quot;brandId&quot;: &quot;127665039&quot;,
+      &quot;sellerName&quot;: &quot;YYlingx Home Living Mall&quot;,
+      &quot;sellerId&quot;: &quot;1000171556&quot;,
+      &quot;location&quot;: &quot;China&quot;,
+      &quot;isSponsored&quot;: true,
+      &quot;inStock&quot;: true,
+      &quot;soldCount&quot;: null,
+      &quot;reviewCount&quot;: null,
+      &quot;ratingScore&quot;: null,
+      &quot;currency&quot;: &quot;VND&quot;,
+      &quot;price&quot;: &quot;₫58,000&quot;,
+      &quot;priceValue&quot;: 58000,
+      &quot;originalPrice&quot;: &quot;99000&quot;,
+      &quot;discountPct&quot;: 41,
+      &quot;itemId&quot;: &quot;13524188959&quot;,
+      &quot;productUrl&quot;: &quot;https://www.lazada.vn/products/pdp-i13524188959.html&quot;,
+      &quot;country&quot;: &quot;vn&quot;,
+      &quot;sourceQuery&quot;: &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;,
+      &quot;scrapedAt&quot;: &quot;2026-12-09T02:33:43.210Z&quot;
+    },
+    {
+      &quot;name&quot;: &quot;GONOVO D Gỗ Hộp đựng giấy ăn hình ông già Noel. Xe trượt tuyết Mẫu quà tặng Hộp đựng khăn ăn Giáng sinh Quà tặng Chủ đề Giáng sinh Giá đựng khăn giấy bằng gỗ. Trang trí Giáng sinh&quot;,
+      &quot;image&quot;: &quot;https://sg-test-11.slatic.net/p/ea1ecba71c5ce328f9c3bb02659ae2e8.jpg&quot;,
+      &quot;categories&quot;: &quot;12644 &gt; 12650 &gt; 10100068 &gt; 10100074&quot;,
+      &quot;brandName&quot;: &quot;GONOVO&quot;,
+      &quot;brandId&quot;: &quot;127835896&quot;,
+      &quot;sellerName&quot;: &quot;GONOVO D&quot;,
+      &quot;sellerId&quot;: &quot;200158524461&quot;,
+      &quot;location&quot;: &quot;China&quot;,
+      &quot;isSponsored&quot;: true,
+      &quot;inStock&quot;: true,
+      &quot;soldCount&quot;: null,
+      &quot;reviewCount&quot;: null,
+      &quot;ratingScore&quot;: null,
+      &quot;currency&quot;: &quot;VND&quot;,
+      &quot;price&quot;: &quot;₫66,000&quot;,
+      &quot;priceValue&quot;: 66000,
+      &quot;originalPrice&quot;: &quot;112000&quot;,
+      &quot;discountPct&quot;: 41,
+      &quot;itemId&quot;: &quot;13529810466&quot;,
+      &quot;productUrl&quot;: &quot;https://www.lazada.vn/products/pdp-i13529810466.html&quot;,
+      &quot;country&quot;: &quot;vn&quot;,
+      &quot;sourceQuery&quot;: &quot;giá trung bình \&quot;hộp giấy gỗ\&quot;&quot;,
+      &quot;scrapedAt&quot;: &quot;2026-12-09T02:33:43.210Z&quot;
+    }
+  ]
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Gọi đồng bộ Apify Actor `memo23~lazada-scraper` (country=&#x27;vn&#x27;, scrapeDetails=False) nhận 20 bản ghi.</li><li>2. Đọc `priceValue` (fallback chuỗi `price`/`priceShow`) và parse `soldCount` (VD &#x27;494 sold&#x27;, &#x27;1.2K sold&#x27;) -&gt; tính `gmv = price_vnd * sold`.</li><li>3. Nhận diện LazMall qua cờ `isLazMall` hoặc nhãn gian hàng Mall/Official.</li><li>4. Do Lazada Scraper chưa trả Hoa hồng Affiliate &amp; Lịch sử 30 ngày -&gt; gắn nhãn (API đang phát triển).</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#8</span>
+              <strong style="color:#f8fafc">market_metrics_aggregation_pipeline</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_pricing_analyst &bull; 12 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge partial">COMPUTED</span>
+              <span class="mono-pill">HTTP 200</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;PIPELINE_REDUCE&quot;,
+  &quot;url&quot;: &quot;internal://analytics/shopee-grade-aggregator&quot;,
+  &quot;headers&quot;: {},
+  &quot;payload&quot;: {
+    &quot;platforms&quot;: [
+      &quot;tiktok_shop&quot;,
+      &quot;shopee&quot;,
+      &quot;lazada&quot;
+    ],
+    &quot;total_raw_skus&quot;: 70,
+    &quot;exclude_keywords&quot;: []
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (70 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 200,
+  &quot;records_received&quot;: 70,
+  &quot;raw_sample&quot;: {
+    &quot;sp_count&quot;: 70,
+    &quot;gift_excluded_from_avg_price&quot;: 2,
+    &quot;avg_price_formula&quot;: &quot;sum(68 non-gift prices) / 68 = 2.446.060 đ&quot;,
+    &quot;hhi_formula&quot;: &quot;sum((shop_gmv / 169.023.321.577 đ)^2 across 64 shops) = 0.0454&quot;,
+    &quot;blue_ocean_formula&quot;: &quot;HHI_pts(40.0) + Demand_pts(29.5) + NonMall_pts(21.4) = 91/100&quot;
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Gom nhóm 70 SKU từ 3 sàn; tách 2 SKU quà tặng (&lt;= 2.000đ) ra khỏi Giá trung bình.</li><li>2. Tính Giá trung bình: sum(68 non-gift prices) / 68 = 2.446.060 đ.</li><li>3. Tính chỉ số tập trung thị phần HHI: sum((shop_gmv / 169.023.321.577 đ)^2 across 64 shops) = 0.0454.</li><li>4. Tính Điểm Đại dương xanh: HHI_pts(40.0) + Demand_pts(29.5) + NonMall_pts(21.4) = 91/100.</li><li>5. Chia dải giá thành 6 bậc đều nhau để tìm Sweet Spot (dải có GMV cao nhất) &amp; xếp Top 5 Shop (CR5).</li><li>6. Các chỉ số API không có (Hoa hồng Lazada, KOC/Live Shopee, Lịch sử 30d Lazada/TikTok) gán nguyên văn &#x27;(API đang phát triển)&#x27;.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="log-card">
+          <div class="log-head">
+            <div>
+              <span class="log-idx">#9</span>
+              <strong style="color:#f8fafc">codex_cli_market_synthesis</strong>
+              <span class="sa-hint" style="margin-left:8px">Agent: agent_report_architect &bull; 1800 ms</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mode-badge live">LIVE</span>
+              <span class="mono-pill">HTTP 200</span>
+            </div>
+          </div>
+          <div class="log-3col">
+            <div class="log-box">
+              <div class="log-box-title">📤 Request gửi đi (Secrets đã che)</div>
+              <pre class="code-pre">{
+  &quot;method&quot;: &quot;CODEX_CLI_EXEC&quot;,
+  &quot;url&quot;: &quot;local://codex.exe exec --skip-git-repo-check --ephemeral -s read-only&quot;,
+  &quot;headers&quot;: {
+    &quot;model&quot;: &quot;gpt-6-luna (codex-cli)&quot;
+  },
+  &quot;payload&quot;: {
+    &quot;prompt&quot;: &quot;Bạn là Chuyên gia Nghiên cứu Thị trường TMĐT Việt Nam. Viết ĐÚNG 1 đoạn tóm tắt điều hành súc tích (85-115 từ, tiếng Việt chuẩn, chỉ phân tích thị trường khách quan, KHÔNG tư vấn giá vốn):\n- Từ khóa: giá trung bình \&quot;hộp giấy gỗ\&quot;\n- Tổng quan 3 sàn: 70 SP, 64 shop, 462,780 lượt bán, GMV 169.023.321.577 đ, Giá TB 2.446.060 đ, HHI 0.0454, ĐĐX 91/100.\n- Chi tiết sàn: TIKTOK_SHOP: GMV 861.855.453 đ, HHI 0.3907, ĐĐX 84/100, SHOPEE: GMV 167.979.752.391 đ, HHI 0.0459, ĐĐX 93/100, LAZADA: GMV 181.713.733 đ, HHI 0.1767, ĐĐX 79/100\n- Nỗi đau khách hàng: Giấy mỏng, dễ rách khi gặp nước hoặc kéo bị đứt lắt nhắt; Số tờ thực tế trên một gói/thùng ít hơn mô tả quảng cáo; Bị bụi giấy nhiều hoặc mùi hương liệu nồng gây kích ứng&quot;
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">📥 Response nhận về (1 records)</div>
+              <pre class="code-pre">{
+  &quot;http_status&quot;: 200,
+  &quot;records_received&quot;: 1,
+  &quot;raw_sample&quot;: {
+    &quot;narrative&quot;: &quot;Với từ khóa “giá trung bình hộp giấy gỗ”, dữ liệu 70 sản phẩm tại 64 shop ghi nhận 462.780 lượt bán, GMV 169,02 tỷ đồng và giá trung bình 2,45 triệu đồng; điểm đề xuất chung đạt 91/100. Shopee chiếm gần như toàn bộ GMV, ở mức 167,98 tỷ đồng, với HHI 0,0459 và điểm đề xuất 93/100. TikTok Shop đạt 861,86 triệu đồng, HHI 0,3907, điểm 84; Lazada đạt 181,71 triệu đồng, HHI 0,1767, điểm 79. Phản hồi khách hàng tập trung vào giấy mỏng, dễ rách hoặc đứt, số tờ thực nhận thấp hơn mô tả, bụi giấy và mùi hương liệu nồng gây kích ứng.&quot;,
+    &quot;tokens_used&quot;: 5721
+  }
+}</pre>
+            </div>
+            <div class="log-box">
+              <div class="log-box-title">⚙️ Cách xử lý dữ liệu để ra số liệu</div>
+              <ul class="proc-list"><li>1. Nạp toàn bộ KPI đã kiểm toán (SP, Shop, GMV, HHI, ĐĐX, Tỷ lệ có bán, VOC) vào prompt phân tích điều hành.</li><li>2. Trích xuất đoạn tóm tắt điều hành khách quan hiển thị ở phần đầu Báo cáo và sinh 6 khối Phân tích AI chuyên sâu.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section></div>
+  </div>
+
+  <script>
+    var tabFilterState = {};
+    function showKeyword(id) {
+      document.querySelectorAll('.keyword-block').forEach(function(el) {
+        el.style.display = el.id === id ? 'block' : 'none';
+      });
+      document.querySelectorAll('.kw-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-kw') === id);
+      });
+    }
+    function switchMarketTab(tabId, btn) {
+      var root = (btn && btn.closest) ? (btn.closest('.keyword-block') || document) : document;
+      root.querySelectorAll('.tab-btn').forEach(function(b) {
+        if (b.classList.contains('kw-btn')) return;
+        b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+      });
+      root.querySelectorAll('.sa-tab-panel').forEach(function(panel) {
+        panel.style.display = (panel.id === 'panel_' + tabId) ? 'block' : 'none';
+      });
+    }
+    function filterTabTable(tabId, queryVal, shopFilterVal) {
+      var st = tabFilterState[tabId] || { q: '', shop: 'all' };
+      if (queryVal !== null) st.q = queryVal.toLowerCase().trim();
+      if (shopFilterVal !== null) st.shop = shopFilterVal;
+      tabFilterState[tabId] = st;
+      var tbl = document.getElementById('tbl_' + tabId);
+      if (!tbl) return;
+      tbl.querySelectorAll('tbody tr').forEach(function(tr) {
+        var t = tr.getAttribute('data-title') || '';
+        var m = tr.getAttribute('data-mall') === '1';
+        var g = tr.getAttribute('data-gift') === '1';
+        var ok = (!st.q || t.indexOf(st.q) !== -1);
+        if (st.shop === 'mall' && !m) ok = false;
+        if (st.shop === 'nogift' && g) ok = false;
+        tr.style.display = ok ? '' : 'none';
+      });
+    }
+    function exportTabCsv(tabId) {
+      var tbl = document.getElementById('tbl_' + tabId);
+      if (!tbl) return;
+      var rows = Array.from(tbl.querySelectorAll('tr')).filter(function(r) { return r.style.display !== 'none'; });
+      var csv = rows.map(function(r) {
+        return Array.from(r.children).map(function(c) {
+          return '"' + (c.innerText || '').replace(/"/g, '""').trim() + '"';
+        }).join(',');
+      }).join('\n');
+      var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'product_hunter_' + tabId + '.csv';
+      a.click();
+    }
+  </script>
+</body>
+</html>
